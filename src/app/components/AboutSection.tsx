@@ -70,12 +70,13 @@ export function AboutSection() {
             <p
               style={{
                 fontFamily: "'Nanum Myeongjo', serif",
-                fontSize: "15px",
+                fontSize: "16px",
                 color: "#3a3028",
                 lineHeight: 2.1,
                 letterSpacing: "0.02em",
                 opacity: 0.85,
                 marginBottom: "1.75rem",
+                maxWidth: "480px",
               }}
             >
               {t.about.p1}
@@ -83,12 +84,13 @@ export function AboutSection() {
             <p
               style={{
                 fontFamily: "'Nanum Myeongjo', serif",
-                fontSize: "15px",
+                fontSize: "16px",
                 color: "#3a3028",
                 lineHeight: 2.1,
                 letterSpacing: "0.02em",
                 opacity: 0.85,
                 marginBottom: "3rem",
+                maxWidth: "480px",
               }}
             >
               {t.about.p2}
@@ -105,7 +107,7 @@ export function AboutSection() {
       </div>
 
       {/* ── Breathing space before full-bleed ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
 
       {/* ── Full-bleed edge-to-edge image ── */}
       <div className="am-reveal" style={{ lineHeight: 0 }}>

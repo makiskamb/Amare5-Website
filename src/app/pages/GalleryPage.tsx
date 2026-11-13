@@ -159,7 +159,7 @@ export function GalleryPage() {
           </div>
         )}
 
-        <div style={{ height: "clamp(60px, 8vw, 100px)" }} />
+        <div style={{ height: "clamp(100px, 13vw, 200px)" }} />
       </section>
 
       {/* ── Lightbox ── */}
@@ -247,7 +247,7 @@ function GalleryTile({ item, index, onClick, height }: GalleryTileProps) {
       <ImageWithFallback
         src={item.src}
         alt={item.alt}
-        className="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+        className="w-full object-cover"
         style={{ height, display: "block" }}
       />
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/18 transition-all duration-500" />

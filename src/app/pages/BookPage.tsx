@@ -190,7 +190,7 @@ export function BookPage() {
                           loading="lazy"
                           src={villaImages[i]}
                           alt={villa.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          className="w-full h-full object-cover"
                         />
                         <div
                           className={`absolute inset-0 transition-all duration-300 ${

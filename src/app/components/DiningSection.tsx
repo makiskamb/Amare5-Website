@@ -5,10 +5,10 @@ export function DiningSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="dining" style={{ backgroundColor: "#DDD5CA" }}>
+    <section id="dining" style={{ backgroundColor: "#F5F0EB" }}>
 
       {/* ── Top breathing room ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
 
       {/* ── Label ── */}
       <div className="am-reveal text-center px-6 mb-10">
@@ -20,14 +20,14 @@ export function DiningSection() {
 
       {/* ── Oversized stacked headline — touches image below ── */}
       <div className="am-reveal am-reveal-d1 px-4 overflow-hidden relative z-[2]"
-        style={{ marginBottom: "clamp(-40px, -4.5vw, -24px)" }}>
+        style={{ marginBottom: "clamp(-14px, -1.4vw, -8px)" }}>
         <div style={{
           fontFamily: "'Afjat Trends', serif",
-          fontSize: "clamp(56px, 10.5vw, 152px)",
+          fontSize: "clamp(30px, 4.2vw, 60px)",
           fontWeight: 400,
           color: "#3a3028",
-          lineHeight: 0.90,
-          letterSpacing: "-0.01em",
+          lineHeight: 1.05,
+          letterSpacing: "0.01em",
         }}>
           <div style={{ marginLeft: "clamp(0px, 4vw, 64px)" }}>{t.dining.title1}</div>
           <div style={{ marginLeft: "clamp(40px, 9vw, 148px)" }}>{t.dining.title2}</div>
@@ -58,12 +58,13 @@ export function DiningSection() {
             style={{ paddingTop: "clamp(0px, 14vw, 200px)" }}>
             <p style={{
               fontFamily: "'Nanum Myeongjo', serif",
-              fontSize: "15px",
+              fontSize: "16px",
               color: "#3a3028",
               lineHeight: 2.1,
               letterSpacing: "0.02em",
               opacity: 0.85,
               marginBottom: "2.5rem",
+              maxWidth: "480px",
             }}>
               {t.dining.body}
             </p>
@@ -97,7 +98,7 @@ export function DiningSection() {
       </div>
 
       {/* ── Bottom breathing room ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
     </section>
   );
 }

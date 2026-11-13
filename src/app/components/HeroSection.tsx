@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { useLanguage } from "../context/LanguageContext";
 
 const HERO_VIDEO =
@@ -8,113 +7,56 @@ export function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative h-screen w-full overflow-hidden" aria-label="Hero">
-      {/* Video background */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src={HERO_VIDEO} type="video/mp4" />
-      </video>
+    <section style={{ backgroundColor: "#F5F0EB" }} aria-label="Hero">
 
-      {/* Atmospheric gradient layers */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/55" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-transparent" />
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.32) 100%)",
-        }}
-      />
+      {/* ── Top breathing room — clears the fixed header ── */}
+      <div style={{ height: "clamp(96px, 12vw, 140px)" }} />
 
-      {/* Slogan — editorial staggered split */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {/* LEFT: "Where / Love" — upper-left */}
-        <div
-          className="am-hero-item am-d1 absolute"
-          style={{ left: "5vw", top: "28%" }}
-        >
-          <div
+      {/* ── Contained video box with corner tags — matches Explore section style ── */}
+      <div className="am-hero-item am-d1 px-6 md:px-16">
+        <div className="relative overflow-hidden">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
             style={{
-              fontFamily: "'Afjat Trends', serif",
-              fontSize: "clamp(36px, 6.5vw, 90px)",
-              fontWeight: 100,
-              color: "white",
-              lineHeight: 1.2,
-              letterSpacing: "-0.01em",
-              textShadow: "0 2px 40px rgba(0,0,0,0.18)",
+              width: "100%",
+              height: "clamp(420px, 58vw, 760px)",
+              objectFit: "cover",
+              display: "block",
             }}
           >
-            <div>Where</div>
-            <div>Love</div>
+            <source src={HERO_VIDEO} type="video/mp4" />
+          </video>
+
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.14) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.22) 100%)" }}
+          />
+
+          {/* Top-left tag */}
+          <div className="absolute top-6 left-6 md:top-10 md:left-10">
+            <span
+              className="uppercase tracking-[0.35em] text-white"
+              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "11px", fontWeight: 500 }}
+            >
+              Amare5
+            </span>
           </div>
-        </div>
 
-        {/* RIGHT: "Meets / the / Sea" — lower-right */}
-        <div
-          className="am-hero-item am-d2 absolute"
-          style={{ right: "5vw", bottom: "22%", textAlign: "right" }}
-        >
-          <div
-            style={{
-              fontFamily: "'Afjat Trends', serif",
-              fontSize: "clamp(36px, 6.5vw, 90px)",
-              fontWeight: 100,
-              color: "white",
-              lineHeight: 1.2,
-              letterSpacing: "-0.01em",
-              textShadow: "0 2px 40px rgba(0,0,0,0.18)",
-            }}
-          >
-            <div>Meets</div>
-            <div>the</div>
-            <div>Sea</div>
+          {/* Bottom-right tag — italic serif */}
+          <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10">
+            <span
+              className="text-white"
+              style={{ fontFamily: "'Afjat Trends', serif", fontSize: "clamp(16px, 1.8vw, 22px)", fontStyle: "italic", fontWeight: 300 }}
+            >
+              {t.hero.location}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* DISCOVER button — centre, above scroll indicator */}
-      <div className="absolute bottom-16 left-1/2 -translate-x-1/2">
-        <Link
-          to="/villas"
-          viewTransition
-          className="am-hero-item am-d3 inline-block tracking-[0.35em] uppercase px-10 py-3.5 transition-all duration-300"
-          style={{
-            fontFamily: "'Afjat Trends', sans-serif",
-            fontSize: "10px",
-            fontWeight: 500,
-            color: "white",
-            background: "rgba(255,255,255,0.08)",
-            border: "1px solid rgba(255,255,255,0.30)",
-            backdropFilter: "blur(12px)",
-            WebkitBackdropFilter: "blur(12px)",
-            borderRadius: "9999px",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.18)";
-            (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.55)";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.08)";
-            (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.30)";
-          }}
-        >
-          {t.hero.discover}
-        </Link>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        className="am-hero-item am-d2 absolute left-1/2 -translate-x-1/2 bottom-6 flex flex-col items-center"
-        aria-hidden="true"
-      >
-        <div className="w-px h-8 overflow-hidden">
-          <div className="w-full h-full bg-white/40 am-scroll-bar" />
-        </div>
-      </div>
     </section>
   );
 }

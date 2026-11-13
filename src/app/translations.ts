@@ -18,6 +18,23 @@ export const translations = {
       tagline: "Where Love Meets the Sea",
       discover: "Discover",
     },
+    explore: {
+      label: "The Wonders of Amare5",
+      title: "Moments of Belonging",
+      cta: "Discover more",
+      villaTag: "Villa Thalassa",
+      villaLocation: "Limenaria",
+      cardVillas: {
+        category: "Boutique Villas",
+        title: "Explore the Villas",
+        desc: "Five private residences by the sea, each with its own character, pool, and panoramic view of the Aegean.",
+      },
+      cardGallery: {
+        category: "New & Noteworthy",
+        title: "Moments of Amare",
+        desc: "A visual journey through the architecture, landscapes, and quiet moments that define life at Amare5.",
+      },
+    },
     about: {
       label: "Welcome to",
       title: "A Seaside Sanctuary",
@@ -179,6 +196,7 @@ export const translations = {
       villas: {
         heroTitle: "Our Villas",
         heroSubtitle: "Private Residences",
+        heroCaption: "Limenaria, Thassos, Greece",
         intro:
           "Five meticulously designed boutique villas, each with its own character, private pool, and panoramic views. Choose your sanctuary.",
         intro2:
@@ -187,6 +205,47 @@ export const translations = {
         viewAll: "All Villas",
         featuresLabel: "Features",
         exploreVilla: "Explore Villa",
+        accommodationLabel: "Accommodation",
+        viewAllAccommodation: "View all accommodation",
+        villaTypes: {
+          threeBed: {
+            title: "Three Bedroom Villa",
+            desc: "The largest of the Amare5 residences, offering panoramic sea views, a private infinity pool, and a wrap-around terrace ideal for family gatherings and long, unhurried evenings.",
+          },
+          twoBed: {
+            title: "Two Bedroom Villa",
+            desc: "An intimate retreat with its own private pool and outdoor lounge, designed for couples or small families seeking a quieter, more secluded corner of Amare5.",
+          },
+        },
+        amenities: {
+          label: "Amenities",
+          title: "Every Detail, Considered",
+          intro:
+            "Each villa at Amare5 is appointed with amenities designed for effortless, uncompromising luxury — where every comfort is anticipated, and nothing is left to chance.",
+          pool: {
+            title: "Private Infinity Pool",
+            desc: "A pool that dissolves into the horizon, exclusively yours, from sunrise to the last light of evening.",
+          },
+          jacuzzi: {
+            title: "Outdoor Jacuzzi & Fire Lounge",
+            desc: "A heated jacuzzi beneath the stars, beside a sunken fire pit built for slow, indulgent evenings.",
+          },
+          items: [
+            { title: "Open-Air Lounge & Pergola", desc: "Shaded wooden pergolas framing panoramic sea views." },
+            { title: "Fully Equipped Open Kitchen", desc: "Designed for private chefs and effortless entertaining." },
+            { title: "King-Size Suites", desc: "Bedrooms dressed in fine linens, with sea or garden views." },
+            { title: "Outdoor Rain Shower", desc: "An al fresco shower framed by natural stone and greenery." },
+            { title: "Private Stargazing Deck", desc: "A secluded terrace for evenings under the Aegean sky." },
+            { title: "Smart Climate & Entertainment", desc: "Air conditioning, high-speed WiFi, and smart TV throughout." },
+          ],
+        },
+        gettingThere: {
+          title: "Getting There",
+          intro:
+            "Thassos is reached by ferry from Keramoti or Kavala on the mainland, with Kavala's 'Alexander the Great' International Airport just a short drive and ferry crossing away.",
+        },
+        discoverTitle: "Discover More at Amare5",
+        backHome: "Back to Home",
       },
       architecture: {
         heroTitle: "Architecture",
@@ -275,7 +334,28 @@ export const translations = {
             title: "Spa & Wellness",
             desc: "Our in-villa spa treatments bring the healing traditions of the Mediterranean to your doorstep. From aromatic olive oil massages to hot stone therapy and hammam rituals, relaxation is elevated to an art.",
           },
+          {
+            title: "Private Chef Dining",
+            desc: "Bring your own private chef or let us arrange one — bespoke dining prepared in your villa's open kitchen, served wherever you please.",
+          },
+          {
+            title: "Boat & Sailing Excursions",
+            desc: "Charter a private boat to explore hidden coves and secluded beaches along the Thassos coastline, or set sail at sunset for an unforgettable evening at sea.",
+          },
+          {
+            title: "Sunset & Stargazing",
+            desc: "Gather around the fire pit as the sky turns gold, then deepens into a canvas of stars — an evening ritual unique to life at Amare5.",
+          },
         ],
+        sectionTitle: "The Experiences",
+        sectionSubtitle: "New landscapes unfold through life at Amare5.",
+        featuredLabel: "Featured Experiences",
+        concierge: {
+          title: "Amare5 Concierge",
+          desc: "No request is too great and no detail too small. To begin planning your stay, contact our reservations team or check availability.",
+          link1: "Check availability",
+          link2: "Contact our reservations team",
+        },
       },
       gallery: {
         heroTitle: "Gallery",
@@ -325,6 +405,23 @@ export const translations = {
       location: "Θάσος, Ελλάδα",
       tagline: "Εκεί που η Αγάπη Συναντά τη Θάλασσα",
       discover: "Ανακαλύψτε",
+    },
+    explore: {
+      label: "Τα Θαύματα του Amare5",
+      title: "Στιγμές Ανήκειν",
+      cta: "Μάθετε περισσότερα",
+      villaTag: "Βίλα Θάλασσα",
+      villaLocation: "Λιμενάρια",
+      cardVillas: {
+        category: "Boutique Βίλες",
+        title: "Εξερευνήστε τις Βίλες",
+        desc: "Πέντε ιδιωτικές κατοικίες δίπλα στη θάλασσα, η καθεμία με τον δικό της χαρακτήρα, πισίνα και πανοραμική θέα στο Αιγαίο.",
+      },
+      cardGallery: {
+        category: "Νέα & Αξιοσημείωτα",
+        title: "Στιγμές Amare",
+        desc: "Ένα οπτικό ταξίδι μέσα από την αρχιτεκτονική, τα τοπία και τις ήσυχες στιγμές που ορίζουν τη ζωή στο Amare5.",
+      },
     },
     about: {
       label: "Καλωσήρθατε στο",
@@ -487,6 +584,7 @@ export const translations = {
       villas: {
         heroTitle: "Οι Βίλες μας",
         heroSubtitle: "Ιδιωτικές Κατοικίες",
+        heroCaption: "Λιμενάρια, Θάσος, Ελλάδα",
         intro:
           "Πέντε με επιμέλεια σχεδιασμένες boutique βίλες, η καθεμία με τον δικό της χαρακτήρα, ιδιωτική πισίνα και πανοραμική θέα. Διαλέξτε το καταφύγιό σας.",
         intro2:
@@ -495,6 +593,47 @@ export const translations = {
         viewAll: "Όλες οι Βίλες",
         featuresLabel: "Χαρακτηριστικά",
         exploreVilla: "Εξερευνήστε τη Βίλα",
+        accommodationLabel: "Καταλύματα",
+        viewAllAccommodation: "Δείτε όλα τα καταλύματα",
+        villaTypes: {
+          threeBed: {
+            title: "Βίλα Τριών Υπνοδωματίων",
+            desc: "Η μεγαλύτερη από τις κατοικίες του Amare5, με πανοραμική θέα στη θάλασσα, ιδιωτική πισίνα απείρου και περιμετρική βεράντα ιδανική για οικογενειακές συγκεντρώσεις και ήρεμα βράδια.",
+          },
+          twoBed: {
+            title: "Βίλα Δύο Υπνοδωματίων",
+            desc: "Ένα οικείο καταφύγιο με τη δική του ιδιωτική πισίνα και υπαίθριο καθιστικό, σχεδιασμένο για ζευγάρια ή μικρές οικογένειες που αναζητούν μια πιο ήσυχη γωνιά του Amare5.",
+          },
+        },
+        amenities: {
+          label: "Παροχές",
+          title: "Κάθε Λεπτομέρεια, Μελετημένη",
+          intro:
+            "Κάθε βίλα στο Amare5 διαθέτει παροχές σχεδιασμένες για μια αβίαστη, ασυμβίβαστη πολυτέλεια — όπου κάθε άνεση προβλέπεται, και τίποτα δεν αφήνεται στην τύχη.",
+          pool: {
+            title: "Ιδιωτική Πισίνα Απείρου",
+            desc: "Μια πισίνα που χάνεται στον ορίζοντα, αποκλειστικά δική σας, από την ανατολή έως το τελευταίο φως του βραδιού.",
+          },
+          jacuzzi: {
+            title: "Υπαίθριο Jacuzzi & Εστία Φωτιάς",
+            desc: "Ένα θερμαινόμενο jacuzzi κάτω από τα αστέρια, δίπλα σε μια βυθισμένη εστία φτιαγμένη για αργά, απολαυστικά βράδια.",
+          },
+          items: [
+            { title: "Υπαίθριο Καθιστικό & Πέργκολα", desc: "Σκιερές ξύλινες πέργκολες με πανοραμική θέα στη θάλασσα." },
+            { title: "Πλήρως Εξοπλισμένη Ανοιχτή Κουζίνα", desc: "Σχεδιασμένη για ιδιωτικούς σεφ και αβίαστη φιλοξενία." },
+            { title: "Υπνοδωμάτια με King-Size Κρεβάτια", desc: "Δωμάτια ντυμένα με εκλεπτυσμένα λευκά είδη, με θέα στη θάλασσα ή τον κήπο." },
+            { title: "Υπαίθριο Ντους Βροχής", desc: "Ένα υπαίθριο ντους πλαισιωμένο από φυσική πέτρα και πράσινο." },
+            { title: "Ιδιωτική Βεράντα Αστροθέασης", desc: "Μια απομονωμένη βεράντα για βράδια κάτω από τον ουρανό του Αιγαίου." },
+            { title: "Έξυπνο Κλίμα & Ψυχαγωγία", desc: "Κλιματισμός, γρήγορο WiFi και smart TV σε όλους τους χώρους." },
+          ],
+        },
+        gettingThere: {
+          title: "Πώς να Φτάσετε",
+          intro:
+            "Η Θάσος προσεγγίζεται με πλοίο από την Κεραμωτή ή την Καβάλα στην ηπειρωτική χώρα, με το Διεθνές Αεροδρόμιο «Μέγας Αλέξανδρος» της Καβάλας σε μικρή απόσταση.",
+        },
+        discoverTitle: "Ανακαλύψτε Περισσότερα στο Amare5",
+        backHome: "Επιστροφή στην Αρχική",
       },
       architecture: {
         heroTitle: "Αρχιτεκτονική",
@@ -583,7 +722,28 @@ export const translations = {
             title: "Σπα & Ευεξία",
             desc: "Οι θεραπείες σπα στη βίλα σας φέρνουν τις θεραπευτικές παραδόσεις της Μεσογείου στην πόρτα σας. Από μασάζ με ελαιόλαδο έως θεραπεία με ζεστές πέτρες και τελετουργίες χαμάμ.",
           },
+          {
+            title: "Δείπνο με Ιδιωτικό Σεφ",
+            desc: "Φέρτε τον δικό σας ιδιωτικό σεφ ή αφήστε μας να κανονίσουμε έναν — αποκλειστικό δείπνο προετοιμασμένο στην ανοιχτή κουζίνα της βίλας σας, σερβιρισμένο όπου επιθυμείτε.",
+          },
+          {
+            title: "Βόλτες με Σκάφος & Ιστιοπλοΐα",
+            desc: "Ναυλώστε ένα ιδιωτικό σκάφος για να εξερευνήσετε κρυμμένους κόλπους και απομονωμένες παραλίες κατά μήκος της ακτής της Θάσου, ή σαλπάρετε το ηλιοβασίλεμα για ένα αξέχαστο βραδινό στη θάλασσα.",
+          },
+          {
+            title: "Ηλιοβασίλεμα & Αστροπαρατήρηση",
+            desc: "Συγκεντρωθείτε γύρω από την εστία καθώς ο ουρανός γίνεται χρυσός και μετά βαθαίνει σε έναν καμβά αστεριών — μια βραδινή τελετουργία μοναδική στη ζωή στο Amare5.",
+          },
         ],
+        sectionTitle: "Οι Εμπειρίες",
+        sectionSubtitle: "Νέα τοπία αποκαλύπτονται μέσα από τη ζωή στο Amare5.",
+        featuredLabel: "Επιλεγμένες Εμπειρίες",
+        concierge: {
+          title: "Amare5 Concierge",
+          desc: "Καμία επιθυμία δεν είναι πολύ μεγάλη και καμία λεπτομέρεια πολύ μικρή. Για να ξεκινήσετε τον σχεδιασμό της διαμονής σας, επικοινωνήστε με την ομάδα κρατήσεών μας ή ελέγξτε διαθεσιμότητα.",
+          link1: "Ελέγξτε διαθεσιμότητα",
+          link2: "Επικοινωνήστε με την ομάδα κρατήσεων",
+        },
       },
       gallery: {
         heroTitle: "Γκαλερί",

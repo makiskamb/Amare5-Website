@@ -9,7 +9,7 @@ export function ArchitectureSection() {
     <section id="architecture" style={{ backgroundColor: "#F5F0EB" }}>
 
       {/* ── Top breathing room ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
 
       {/* ── Label ── */}
       <div className="am-reveal text-center px-6 mb-10">
@@ -21,14 +21,14 @@ export function ArchitectureSection() {
 
       {/* ── Oversized stacked headline — touches body text below ── */}
       <div className="am-reveal am-reveal-d1 px-4 overflow-hidden relative z-[2]"
-        style={{ marginBottom: "clamp(-20px, -2vw, -10px)" }}>
+        style={{ marginBottom: "clamp(-12px, -1.2vw, -6px)" }}>
         <div style={{
           fontFamily: "'Afjat Trends', serif",
-          fontSize: "clamp(44px, 8vw, 120px)",
+          fontSize: "clamp(30px, 4.2vw, 60px)",
           fontWeight: 400,
           color: "#3a3028",
-          lineHeight: 0.93,
-          letterSpacing: "-0.01em",
+          lineHeight: 1.05,
+          letterSpacing: "0.01em",
         }}>
           <div style={{ marginLeft: "clamp(0px, 2vw, 36px)" }}>{t.architecture.title1}</div>
           <div style={{ marginLeft: "clamp(48px, 10vw, 160px)" }}>{t.architecture.title2}</div>
@@ -39,7 +39,7 @@ export function ArchitectureSection() {
       <div className="am-reveal px-8 md:px-16 mb-20 md:mb-28 relative z-[1]" style={{ paddingTop: "clamp(32px, 4vw, 56px)" }}>
         <p style={{
           fontFamily: "'Nanum Myeongjo', serif",
-          fontSize: "15px",
+          fontSize: "16px",
           color: "#3a3028",
           lineHeight: 2.1,
           letterSpacing: "0.02em",
@@ -114,7 +114,7 @@ export function ArchitectureSection() {
       </div>
 
       {/* ── Bottom breathing room ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
     </section>
   );
 }

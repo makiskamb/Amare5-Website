@@ -9,10 +9,10 @@ export function ExperiencesSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="experience" style={{ backgroundColor: "#EDE8E1" }}>
+    <section id="experience" style={{ backgroundColor: "#F5F0EB" }}>
 
       {/* ── Top breathing room ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
 
       {/* ── Label ── */}
       <div className="am-reveal text-center px-6 mb-10">
@@ -24,14 +24,14 @@ export function ExperiencesSection() {
 
       {/* ── Oversized headline — touches the collage below ── */}
       <div className="am-reveal am-reveal-d1 px-4 overflow-hidden relative z-[2]"
-        style={{ marginBottom: "clamp(-44px, -5vw, -28px)" }}>
+        style={{ marginBottom: "clamp(-16px, -1.6vw, -10px)" }}>
         <div style={{
           fontFamily: "'Afjat Trends', serif",
-          fontSize: "clamp(68px, 13vw, 188px)",
+          fontSize: "clamp(34px, 5vw, 72px)",
           fontWeight: 400,
           color: "#3a3028",
-          lineHeight: 0.88,
-          letterSpacing: "-0.02em",
+          lineHeight: 1.05,
+          letterSpacing: "0.01em",
           marginLeft: "clamp(0px, 4vw, 72px)",
         }}>
           {t.experiences.title}
@@ -143,7 +143,7 @@ export function ExperiencesSection() {
       </div>
 
       {/* ── Bottom breathing room ── */}
-      <div style={{ height: "clamp(80px, 12vw, 160px)" }} />
+      <div style={{ height: "clamp(120px, 16vw, 260px)" }} />
     </section>
   );
 }

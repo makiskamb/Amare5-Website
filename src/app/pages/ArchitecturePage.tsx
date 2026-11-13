@@ -47,7 +47,7 @@ export function ArchitecturePage() {
                 <img
                   src={sectionImages[i]}
                   alt={section.title}
-                  className="w-full h-[300px] md:h-[480px] object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[300px] md:h-[480px] object-cover"
                 />
               </div>
 

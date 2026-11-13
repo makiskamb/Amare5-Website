@@ -174,7 +174,7 @@ export function VillaDetailPage() {
                   loading="lazy"
                   src={images[0]}
                   alt={villa.name}
-                  className="w-full h-[380px] md:h-[460px] object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[380px] md:h-[460px] object-cover"
                 />
               </div>
               <div className="overflow-hidden">
@@ -182,7 +182,7 @@ export function VillaDetailPage() {
                   loading="lazy"
                   src={images[1]}
                   alt={villa.name + " view"}
-                  className="w-full h-[240px] object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[240px] object-cover"
                 />
               </div>
             </div>

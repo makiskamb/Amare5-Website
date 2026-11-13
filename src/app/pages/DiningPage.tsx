@@ -78,7 +78,7 @@ export function DiningPage() {
               <img
                 src={sectionImages[i]}
                 alt={section.title}
-                className="w-full h-[320px] md:h-[500px] object-cover hover:scale-105 transition-transform duration-700"
+                className="w-full h-[320px] md:h-[500px] object-cover"
               />
             </div>
 

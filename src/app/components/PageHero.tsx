@@ -58,7 +58,7 @@ export function PageHero({ image, title, label, intro, intro2, bgColor = "#F5F0E
               className="am-reveal am-reveal-d2"
               style={{
                 fontFamily: "'Nanum Myeongjo', serif",
-                fontSize: "15px",
+                fontSize: "16px",
                 color: "#3a3028",
                 lineHeight: 2.1,
                 letterSpacing: "0.02em",
@@ -74,7 +74,7 @@ export function PageHero({ image, title, label, intro, intro2, bgColor = "#F5F0E
               className="am-reveal am-reveal-d3"
               style={{
                 fontFamily: "'Nanum Myeongjo', serif",
-                fontSize: "15px",
+                fontSize: "16px",
                 color: "#3a3028",
                 lineHeight: 2.1,
                 letterSpacing: "0.02em",

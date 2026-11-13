@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router";
 import { useLanguage } from "../context/LanguageContext";
 import logoImg from "../../assets/d70a7dfdc5b2fbaf4173fce891e3d6e1089d971c.png";
@@ -8,10 +8,10 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const { t, lang, setLang } = useLanguage();
   const location = useLocation();
-  const isHome = location.pathname === "/";
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -26,9 +26,17 @@ export function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  const useScrolledStyle = scrolled || !isHome;
-  const textLight = !useScrolledStyle && !menuOpen;
+  // No page has full-bleed content behind the fixed header anymore —
+  // always render the light-bg / dark-text style.
+  const useScrolledStyle = true;
+  const textLight = false;
 
+  const cssVars = {
+    "--bar-h": scrolled ? "60px" : "72px",
+    "--bar-h-md": scrolled ? "72px" : "88px",
+    "--logo-h": scrolled ? "56px" : "72px",
+    "--logo-h-md": scrolled ? "88px" : "112px",
+  } as CSSProperties;
 
   const navItems = [
     { label: t.nav.home,          href: "/" },
@@ -40,55 +48,78 @@ export function Header() {
     { label: t.nav.contact,       href: "/contact" },
   ];
 
-  // On home + not scrolled + menu closed → show original logo colors
-  // On home + scrolled, or any other page → dark logo
-  // Over video (home, not scrolled, menu closed) → white (invert)
-  // Menu open → dark logo
-  const logoFilter = menuOpen
-    ? "brightness-0 opacity-70"
-    : isHome && !scrolled
-    ? "" // original colors
-    : useScrolledStyle
-    ? "brightness-0 opacity-80"
-    : "brightness-0 invert";
+  const logoFilter = menuOpen ? "brightness-0 opacity-70" : "brightness-0 opacity-80";
 
   return (
     <>
       {/* ── Centred logo — always fixed ── */}
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 z-[200] flex items-center h-[72px] md:h-[88px] pointer-events-none" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+      <div
+        className="am-header-logo-wrap fixed top-0 left-1/2 -translate-x-1/2 z-[200] flex items-center pointer-events-none transition-all duration-500"
+        style={{ ...cssVars, paddingTop: "env(safe-area-inset-top, 0px)" }}
+      >
         <Link to="/" viewTransition className="pointer-events-auto">
           <img
             src={logoImg}
             alt="Amare5 Thassos Exclusive Villas"
-            className={`h-[72px] md:h-28 w-auto transition-all duration-500 ${logoFilter}`}
+            className={`am-header-logo w-auto transition-all duration-500 ${logoFilter}`}
           />
         </Link>
       </div>
 
       {/* ── Header bar ── */}
       <header
-        className={`fixed top-0 left-0 right-0 z-[150] flex items-center justify-between h-[72px] md:h-[88px] transition-all duration-500 ${
+        className={`am-header-bar fixed top-0 left-0 right-0 z-[150] flex items-center justify-between transition-all duration-500 ${
           useScrolledStyle
-            ? "bg-[#F5F0EB]/92 backdrop-blur-md shadow-sm shadow-black/5"
+            ? "bg-[#F5F0EB]/92 backdrop-blur-md"
             : "bg-gradient-to-b from-black/30 to-transparent"
         }`}
         style={{
+          ...cssVars,
           paddingLeft: "clamp(16px, 4vw, 48px)",
           paddingRight: "clamp(16px, 4vw, 48px)",
           paddingTop: "env(safe-area-inset-top, 0px)",
-          height: "calc(72px + env(safe-area-inset-top, 0px))",
         }}
       >
-        {/* Hamburger — always visible */}
-        <label className={`burger${textLight && !menuOpen ? " light" : ""}`} aria-label="Toggle menu">
-          <input
-            type="checkbox"
-            checked={menuOpen}
-            onChange={(e) => setMenuOpen(e.target.checked)}
-          />
-          <span />
-          <span />
-          <span />
+        {/* Hamburger + label — always visible, whole group clickable */}
+        <label className="flex items-center gap-3 cursor-pointer" aria-label="Toggle menu">
+          <span className={`burger${textLight && !menuOpen ? " light" : ""}`}>
+            <input
+              type="checkbox"
+              checked={menuOpen}
+              onChange={(e) => setMenuOpen(e.target.checked)}
+            />
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className="relative inline-block" style={{ width: "34px", height: "12px" }}>
+            <span
+              className="absolute inset-0 uppercase tracking-[0.3em] transition-all duration-300 ease-in-out"
+              style={{
+                fontFamily: "'Afjat Trends', sans-serif",
+                fontSize: "10px",
+                fontWeight: 500,
+                color: textLight ? "white" : "#3a3028",
+                opacity: menuOpen ? 0 : 1,
+                transform: menuOpen ? "translateY(-4px)" : "translateY(0)",
+              }}
+            >
+              Menu
+            </span>
+            <span
+              className="absolute inset-0 uppercase tracking-[0.3em] transition-all duration-300 ease-in-out"
+              style={{
+                fontFamily: "'Afjat Trends', sans-serif",
+                fontSize: "10px",
+                fontWeight: 500,
+                color: textLight ? "white" : "#3a3028",
+                opacity: menuOpen ? 1 : 0,
+                transform: menuOpen ? "translateY(0)" : "translateY(4px)",
+              }}
+            >
+              {t.nav.close}
+            </span>
+          </span>
         </label>
 
         {/* Right: Book Now — hidden on mobile, visible md+ */}
@@ -96,17 +127,13 @@ export function Header() {
           <Link
             to="/book"
             viewTransition
-            className="hidden md:inline-block tracking-[0.28em] uppercase px-5 py-2 transition-all duration-300"
+            className="hidden md:inline-block tracking-[0.35em] uppercase pb-1 transition-all duration-500"
             style={{
               fontFamily: "'Afjat Trends', sans-serif",
               fontSize: "10px",
               fontWeight: 500,
               color: textLight ? "white" : "#3a3028",
-              background: textLight ? "rgba(255,255,255,0.08)" : "rgba(58,48,40,0.06)",
-              border: textLight ? "1px solid rgba(255,255,255,0.30)" : "1px solid rgba(58,48,40,0.20)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
-              borderRadius: "9999px",
+              borderBottom: textLight ? "1px solid rgba(255,255,255,0.45)" : "1px solid rgba(58,48,40,0.35)",
             }}
           >
             {t.nav.bookNow}
@@ -122,7 +149,7 @@ export function Header() {
         style={{ backgroundColor: "#F5F0EB" }}
       >
         {/* Overlay top bar — spacer only, burger sits above via z-index */}
-        <div style={{ height: "calc(72px + env(safe-area-inset-top, 0px))" }} />
+        <div className="am-header-bar" style={cssVars} />
 
         {/* Nav links */}
         <nav className="flex flex-col items-center justify-center h-[calc(100%-88px)] gap-1">
