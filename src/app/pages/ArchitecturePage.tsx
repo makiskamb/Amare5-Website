@@ -22,7 +22,7 @@ export function ArchitecturePage() {
             style={{
               fontFamily: "'Nanum Myeongjo', serif",
               fontSize: "16px",
-              color: "#3a3028",
+              color: "#313131",
               lineHeight: 2,
               opacity: 0.8,
             }}
@@ -40,7 +40,7 @@ export function ArchitecturePage() {
             <div
               key={i}
               className="grid grid-cols-1 md:grid-cols-2"
-              style={{ borderTop: "1px solid rgba(58,48,40,0.08)" }}
+              style={{ borderTop: "1px solid rgba(49,49,49,0.08)" }}
             >
               {/* Image */}
               <div className={`overflow-hidden ${isEven ? "order-1 md:order-1" : "order-1 md:order-2"}`}>
@@ -62,7 +62,7 @@ export function ArchitecturePage() {
                     style={{
                       fontFamily: "'Afjat Trends', sans-serif",
                       fontSize: "9px",
-                      color: "#9A8B7A",
+                      color: "#585858",
                       fontWeight: 500,
                     }}
                   >
@@ -73,7 +73,7 @@ export function ArchitecturePage() {
                     style={{
                       fontFamily: "'Afjat Trends', serif",
                       fontSize: "clamp(22px, 3vw, 36px)",
-                      color: "#3a3028",
+                      color: "#313131",
                       fontWeight: 400,
                       lineHeight: 1.2,
                     }}
@@ -84,7 +84,7 @@ export function ArchitecturePage() {
                     style={{
                       fontFamily: "'Nanum Myeongjo', serif",
                       fontSize: "14px",
-                      color: "#3a3028",
+                      color: "#313131",
                       lineHeight: 2,
                       opacity: 0.8,
                     }}
@@ -106,13 +106,13 @@ export function ArchitecturePage() {
             style={{
               fontFamily: "'Afjat Trends', sans-serif",
               fontSize: "11px",
-              color: "#9A8B7A",
+              color: "#585858",
               fontWeight: 500,
             }}
           >
             {pa.materialsTitle}
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px mt-12" style={{ backgroundColor: "rgba(58,48,40,0.1)" }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px mt-12" style={{ backgroundColor: "rgba(49,49,49,0.1)" }}>
             {pa.materials.map((mat, i) => (
               <div
                 key={i}
@@ -124,7 +124,7 @@ export function ArchitecturePage() {
                   style={{
                     fontFamily: "'Afjat Trends', sans-serif",
                     fontSize: "9px",
-                    color: "#9A8B7A",
+                    color: "#585858",
                     fontWeight: 500,
                   }}
                 >
@@ -135,7 +135,7 @@ export function ArchitecturePage() {
                   style={{
                     fontFamily: "'Afjat Trends', serif",
                     fontSize: "22px",
-                    color: "#3a3028",
+                    color: "#313131",
                     fontWeight: 400,
                   }}
                 >
@@ -145,7 +145,7 @@ export function ArchitecturePage() {
                   style={{
                     fontFamily: "'Afjat Trends', sans-serif",
                     fontSize: "12px",
-                    color: "#9A8B7A",
+                    color: "#585858",
                     letterSpacing: "0.04em",
                   }}
                 >

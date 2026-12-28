@@ -39,10 +39,12 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Scroll to top (instant) on every route change
+  // Scroll to top (instant) on every navigation. location.key also changes when
+  // the link points to the current page, e.g. Home or the logo while on Home.
   useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true });
-  }, [location.pathname]);
+    if (location.hash) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, [location.key, location.hash]);
 
   return (
     <LenisContext.Provider value={lenisRef.current}>

@@ -2,11 +2,7 @@ import { useState, useCallback } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { PageHero } from "../components/PageHero";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import aerialView from "../../assets/c9bb529b302b3d2b068711779b6d02c3a4cf6ff6.jpg";
-import beachfrontView from "../../assets/10d9b78e35f7da071d6b0b3f2c0cfaa201fcca30.jpg";
-import firePitLounge from "../../assets/7742f09983c1ef2d446f89278e9befaba32eae6e.jpg";
-import poolArea from "../../assets/f360338b40e15ac219a17663de6ea3766e5dc3d2.jpg";
-import diningArea from "../../assets/2717ed628ed4f4d73050575531c0e1a3eac316c6.jpg";
+import { bay, cabanaSea, facadeDay, facadeNight, firepitDusk, firepitTopdown, gardenDusk, jacuzzi, jacuzziNight, loungeWater, pathToSea, poolDetail, poolFloat, poolSunset, stoneSea, sunset, threeBedroomThree, threeDining, threeKitchen, threeLiving, threeTerrace, topdownDay, twoBalcony, twoBedroomOne, twoLiving, twoPool, twoTerrace, villasNight, windowDusk } from "../photos";
 
 type Category = "all" | "villas" | "architecture" | "experiences";
 
@@ -17,18 +13,34 @@ interface GalleryItem {
 }
 
 const ALL_ITEMS: GalleryItem[] = [
-  { src: aerialView,     alt: "Amare5 complex cascading toward the Aegean",          category: "architecture" },
-  { src: beachfrontView, alt: "Beachfront villas and stone cabanas",                  category: "villas"       },
-  { src: poolArea,       alt: "Private infinity pool with panoramic sea view",         category: "villas"       },
-  { src: firePitLounge,  alt: "Sunken fire pit lounge with natural stone walls",       category: "experiences"  },
-  { src: diningArea,     alt: "Al fresco dining terrace under the wooden pergola",     category: "experiences"  },
-  { src: beachfrontView, alt: "Stone-built villa facades and beach access",            category: "architecture" },
-  { src: aerialView,     alt: "Villa terraces with sea views at sunset",               category: "villas"       },
-  { src: poolArea,       alt: "Shaded pool terrace with horizon views",               category: "villas"       },
-  { src: firePitLounge,  alt: "Evening ambiance at Amare5 lounge area",               category: "experiences"  },
-  { src: diningArea,     alt: "Culinary experience with fresh local ingredients",      category: "experiences"  },
-  { src: aerialView,     alt: "Hillside architecture blending with the landscape",     category: "architecture" },
-  { src: beachfrontView, alt: "Steps from the beach — the Aegean awaits",             category: "experiences"  },
+  { src: villasNight, alt: "Villas and pools lit at nightfall", category: "architecture" },
+  { src: pathToSea, alt: "Stone path leading to the beach", category: "architecture" },
+  { src: poolDetail, alt: "Sunlight on the pool water", category: "experiences" },
+  { src: threeTerrace, alt: "Three bedroom villa terrace facing Mount Athos", category: "villas" },
+  { src: cabanaSea, alt: "Cabana and palm tree by the sea", category: "experiences" },
+  { src: stoneSea, alt: "Stone walls and timber louvres above the sea", category: "architecture" },
+  { src: twoPool, alt: "Two bedroom villa and private pool", category: "villas" },
+  { src: threeLiving, alt: "Living room opening onto the pool", category: "villas" },
+  { src: firepitTopdown, alt: "Fire pit lounge from above at night", category: "architecture" },
+  { src: loungeWater, alt: "Sunken lounge beside the water", category: "experiences" },
+  { src: twoTerrace, alt: "Outdoor table with a sea view", category: "villas" },
+  { src: bay, alt: "The beach and bay in front of Amare5", category: "experiences" },
+  { src: poolFloat, alt: "Guest floating in the infinity pool", category: "experiences" },
+  { src: threeDining, alt: "Dining table opening to the terrace", category: "villas" },
+  { src: facadeDay, alt: "The five villas seen from the beach", category: "architecture" },
+  { src: twoBedroomOne, alt: "Bedroom in the two bedroom villa", category: "villas" },
+  { src: jacuzziNight, alt: "Private jacuzzi and loungers", category: "experiences" },
+  { src: windowDusk, alt: "The villas framed at dusk", category: "architecture" },
+  { src: threeBedroomThree, alt: "Bedroom in the three bedroom villa", category: "villas" },
+  { src: poolSunset, alt: "Infinity pool at sunset", category: "experiences" },
+  { src: facadeNight, alt: "Amare5 at night from the beach", category: "architecture" },
+  { src: twoBalcony, alt: "Balcony overlooking the coast", category: "villas" },
+  { src: threeKitchen, alt: "Open kitchen", category: "villas" },
+  { src: topdownDay, alt: "Amare5 and the beach from above", category: "architecture" },
+  { src: firepitDusk, alt: "Fire pit garden at dusk", category: "experiences" },
+  { src: twoLiving, alt: "Living room in the two bedroom villa", category: "villas" },
+  { src: gardenDusk, alt: "Garden and villas in the evening", category: "architecture" },
+  { src: sunset, alt: "Sunset over the sea", category: "experiences" },
 ];
 
 const CATEGORIES: { key: Category; label: string; labelGr: string }[] = [
@@ -36,6 +48,12 @@ const CATEGORIES: { key: Category; label: string; labelGr: string }[] = [
   { key: "villas",       label: "Villas",       labelGr: "Βίλες"        },
   { key: "architecture", label: "Architecture", labelGr: "Αρχιτεκτονική"},
   { key: "experiences",  label: "Experiences",  labelGr: "Εμπειρίες"    },
+];
+
+const ROW_LAYOUTS = [
+  { count: 2, columns: "md:grid-cols-[60fr_40fr]", height: "clamp(280px, 38vw, 600px)" },
+  { count: 3, columns: "md:grid-cols-3", height: "clamp(280px, 30vw, 480px)" },
+  { count: 2, columns: "md:grid-cols-[40fr_60fr]", height: "clamp(280px, 38vw, 600px)" },
 ];
 
 export function GalleryPage() {
@@ -49,6 +67,14 @@ export function GalleryPage() {
     activeCategory === "all"
       ? ALL_ITEMS
       : ALL_ITEMS.filter((item) => item.category === activeCategory);
+
+  // Rows repeat in a steady rhythm: wide + narrow, three equal, narrow + wide
+  const rows: { start: number; count: number; columns: string; height: string }[] = [];
+  for (let start = 0, n = 0; start < filteredItems.length; n++) {
+    const layout = ROW_LAYOUTS[n % ROW_LAYOUTS.length];
+    rows.push({ start, ...layout });
+    start += layout.count;
+  }
 
   const openLightbox  = useCallback((i: number) => setLightboxIndex(i), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -70,33 +96,26 @@ export function GalleryPage() {
   return (
     <div style={{ backgroundColor: "#F5F0EB" }}>
 
-      <PageHero
-        image={aerialView}
-        title={pg.heroTitle}
-        label={pg.heroSubtitle}
-        intro={pg.intro}
-        intro2={pg.intro2}
-      />
+      <PageHero title={pg.heroTitle} subtitle={pg.heroSubtitle} intro={pg.intro} />
 
       {/* ── Category tabs — full width ── */}
       <section style={{ backgroundColor: "#F5F0EB", paddingTop: "clamp(48px, 6vw, 80px)" }}>
-        <div className="am-reveal flex items-center justify-center gap-8 md:gap-14 border-b border-[#3a3028]/10 px-10">
+        <div className="am-reveal flex items-center justify-center gap-6 md:gap-12 flex-wrap px-6">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.key;
             return (
               <button
                 key={cat.key}
                 onClick={() => setActiveCategory(cat.key)}
-                className={`pb-4 uppercase tracking-[0.3em] transition-all duration-300 ${
+                className={`pb-1.5 tracking-[0.06em] transition-all duration-300 ${
                   isActive
-                    ? "text-[#3a3028] border-b border-[#3a3028]"
-                    : "text-[#9A8B7A] hover:text-[#3a3028] border-b border-transparent"
+                    ? "text-[#313131] border-b border-[#313131]"
+                    : "text-[#585858] hover:text-[#313131] border-b border-transparent"
                 }`}
                 style={{
                   fontFamily: "'Afjat Trends', sans-serif",
-                  fontSize: "10px",
-                  fontWeight: isActive ? 500 : 400,
-                  marginBottom: "-1px",
+                  fontSize: "14px",
+                  fontWeight: 400,
                 }}
               >
                 {lang === "gr" ? cat.labelGr : cat.label}
@@ -107,57 +126,15 @@ export function GalleryPage() {
       </section>
 
       {/* ── Image grid — irregular editorial, full bleed ── */}
-      <section style={{ backgroundColor: "#F5F0EB", paddingTop: "clamp(6px, 1vw, 12px)", lineHeight: 0 }}>
+      <section style={{ backgroundColor: "#F5F0EB", paddingTop: "48px", paddingInline: "var(--gutter)", lineHeight: 0 }}>
 
-        {/* Row 1: 2 images — 60/40 */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-[60fr_40fr]"
-          style={{ gap: "clamp(4px, 0.6vw, 8px)", marginBottom: "clamp(4px, 0.6vw, 8px)" }}
-        >
-          {filteredItems.slice(0, 2).map((item, i) => (
-            <GalleryTile key={`r1-${i}`} item={item} index={i} onClick={openLightbox}
-              height={i === 0 ? "clamp(260px, 38vw, 500px)" : "clamp(300px, 46vw, 580px)"} />
-          ))}
-        </div>
-
-        {/* Row 2: 3 images — equal */}
-        {filteredItems.length > 2 && (
-          <div
-            className="grid grid-cols-1 md:grid-cols-3"
-            style={{ gap: "clamp(4px, 0.6vw, 8px)", marginBottom: "clamp(4px, 0.6vw, 8px)", marginLeft: "clamp(0px, 5vw, 80px)" }}
-          >
-            {filteredItems.slice(2, 5).map((item, i) => (
-              <GalleryTile key={`r2-${i}`} item={item} index={i + 2} onClick={openLightbox}
-                height="clamp(200px, 24vw, 320px)" />
+        {rows.map((row) => (
+          <div key={row.start} className={`grid grid-cols-1 ${row.columns}`} style={{ gap: "clamp(16px, 2vw, 32px)", marginBottom: "clamp(16px, 2vw, 32px)" }}>
+            {filteredItems.slice(row.start, row.start + row.count).map((item, i) => (
+              <GalleryTile key={item.src} item={item} index={row.start + i} onClick={openLightbox} height={row.height} />
             ))}
           </div>
-        )}
-
-        {/* Row 3: 2 images — 40/60 */}
-        {filteredItems.length > 5 && (
-          <div
-            className="grid grid-cols-1 md:grid-cols-[40fr_60fr]"
-            style={{ gap: "clamp(4px, 0.6vw, 8px)", marginBottom: "clamp(4px, 0.6vw, 8px)" }}
-          >
-            {filteredItems.slice(5, 7).map((item, i) => (
-              <GalleryTile key={`r3-${i}`} item={item} index={i + 5} onClick={openLightbox}
-                height="clamp(260px, 36vw, 460px)" />
-            ))}
-          </div>
-        )}
-
-        {/* Row 4: remaining images — 3-col equal */}
-        {filteredItems.length > 7 && (
-          <div
-            className="grid grid-cols-1 md:grid-cols-3"
-            style={{ gap: "clamp(4px, 0.6vw, 8px)" }}
-          >
-            {filteredItems.slice(7).map((item, i) => (
-              <GalleryTile key={`r4-${i}`} item={item} index={i + 7} onClick={openLightbox}
-                height="clamp(200px, 24vw, 320px)" />
-            ))}
-          </div>
-        )}
+        ))}
 
         <div style={{ height: "clamp(100px, 13vw, 200px)" }} />
       </section>

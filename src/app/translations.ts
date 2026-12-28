@@ -7,11 +7,24 @@ export const translations = {
       villas: "Villas",
       architecture: "Architecture",
       experiences: "Experiences",
+      wellness: "Wellness",
       dining: "Dining",
       gallery: "Gallery",
       contact: "Contact",
       bookNow: "Book Now",
       close: "Close",
+    },
+    night: {
+      label: "After Dark",
+      title: "When the Lights Come On",
+      body: "As night falls over Limenaria, the pools begin to glow and the fire is lit in the garden lounge. The day slows down, and the sea is the only sound left.",
+    },
+    search: {
+      label: "Search",
+      placeholder: "What are you looking for?",
+      suggestions: "Suggestions",
+      results: "Results",
+      empty: "No results found",
     },
     hero: {
       location: "Thassos, Greece",
@@ -100,98 +113,6 @@ export const translations = {
       terms: "Terms & Conditions",
       copyright: "2026 © Amare5 Boutique Villas, Thassos. All rights reserved.",
     },
-    villas: {
-      thalassa: {
-        name: "Villa Thalassa",
-        slug: "thalassa",
-        desc: "Private pool · Sea view · 85m²",
-        tagline: "Where the sea meets your dreams",
-        details:
-          "Perched at the edge of the complex with uninterrupted views of the Aegean, Villa Thalassa is the ultimate expression of seaside luxury. Named after the ancient Greek goddess of the sea, this villa offers a seamless connection between indoor comfort and the endless blue horizon.",
-        details2:
-          "The open-plan living area flows out onto a generous terrace, where the infinity pool seems to merge with the Aegean below. Natural stone walls, bleached linen, and hand-carved wooden accents create an atmosphere of serene Mediterranean elegance.",
-        features: [
-          "85m² interior",
-          "Private infinity pool",
-          "Panoramic sea view",
-          "King-size bedroom",
-          "Outdoor dining terrace",
-          "Stone-built bathroom",
-        ],
-      },
-      petra: {
-        name: "Villa Petra",
-        slug: "petra",
-        desc: "Private pool · Garden view · 78m²",
-        tagline: "Stone, earth and the scent of pine",
-        details:
-          "Villa Petra takes its name from the local stone that defines its character. Nestled within a lush garden setting, it offers a sense of complete privacy and connection with the natural world. Smooth stone walls and terracotta floors create a warm, earthy atmosphere.",
-        details2:
-          "A winding garden path leads to the private pool terrace, shaded by a timber pergola draped in jasmine. The interior, with its earthen palette and artisan furnishings, feels like a secret haven carved from the hillside itself.",
-        features: [
-          "78m² interior",
-          "Private pool",
-          "Garden view",
-          "King-size bedroom",
-          "Shaded pergola terrace",
-          "Outdoor shower",
-        ],
-      },
-      elia: {
-        name: "Villa Elia",
-        slug: "elia",
-        desc: "Private pool · Panoramic view · 92m²",
-        tagline: "The grand panorama of the Aegean",
-        details:
-          "The largest of the five villas, Villa Elia — named after the ancient olive tree — commands a breathtaking 180° panoramic view of the sea and coastline. Its generous proportions and timeless design make it the perfect retreat for those seeking the pinnacle of Mediterranean luxury.",
-        details2:
-          "A wide, wrap-around terrace with an elongated infinity pool stretches across the full width of the villa, creating an uninterrupted dialogue between architecture and horizon. The indoor kitchen opens fully to the outdoor dining space, making every meal a celebration.",
-        features: [
-          "92m² interior",
-          "Private infinity pool",
-          "180° panoramic view",
-          "King-size bedroom + daybed",
-          "Wrap-around lounge terrace",
-          "Outdoor kitchen & dining",
-        ],
-      },
-      helios: {
-        name: "Villa Helios",
-        slug: "helios",
-        desc: "Private pool · Sea view · 88m²",
-        tagline: "Bathed in golden Mediterranean light",
-        details:
-          "Oriented to capture the first light of dawn and the golden hues of sunset, Villa Helios is a sun-drenched sanctuary. Named after the sun god of Greek mythology, it features floor-to-ceiling glass panels that flood the interior with natural light and frame the Aegean horizon.",
-        details2:
-          "The hammam bathroom, clad entirely in hand-polished Thasian marble, offers a spa-like retreat within the villa. A dedicated sunbathing deck extends from the pool, perfectly positioned to follow the arc of the sun throughout the day.",
-        features: [
-          "88m² interior",
-          "Private pool",
-          "Direct sea view",
-          "King-size bedroom",
-          "Sunbathing terrace",
-          "Hammam bathroom",
-        ],
-      },
-      selene: {
-        name: "Villa Selene",
-        slug: "selene",
-        desc: "Private pool · Hillside view · 80m²",
-        tagline: "Serenity under the stars",
-        details:
-          "Nestled into the hillside for maximum privacy, Villa Selene — the moon goddess — offers a mystical sense of seclusion. As the evening falls, the hillside comes alive with the scent of wild herbs and the soft glow of the stars above the Aegean.",
-        details2:
-          "The private fire pit terrace makes Villa Selene unique among the five. Designed for evenings under the canopy of stars, with a custom-built stone seating area and views that stretch far across the Aegean, it is an invitation to slow down and breathe.",
-        features: [
-          "80m² interior",
-          "Private pool",
-          "Hillside & sea view",
-          "King-size bedroom",
-          "Stargazing terrace",
-          "Outdoor fire pit",
-        ],
-      },
-    },
     pages: {
       villas: {
         heroTitle: "Our Villas",
@@ -207,14 +128,32 @@ export const translations = {
         exploreVilla: "Explore Villa",
         accommodationLabel: "Accommodation",
         viewAllAccommodation: "View all accommodation",
+        facilitiesTitle: "Villa Facilities",
+        specs: {
+          bedrooms: "bedrooms", bathrooms: "bathrooms", guests: "guests", adults: "adults",
+          sizeLabel: "Size", bedroomsLabel: "Bedrooms", bathroomsLabel: "Bathrooms", guestsLabel: "Sleeps",
+          viewLabel: "View", seaView: "Sea view", unitsLabel: "Villas of this type",
+        },
         villaTypes: {
           threeBed: {
-            title: "Three Bedroom Villa",
-            desc: "The largest of the Amare5 residences, offering panoramic sea views, a private infinity pool, and a wrap-around terrace ideal for family gatherings and long, unhurried evenings.",
+            title: "Executive Villa",
+            subtitle: "Three Bedrooms with Private Pool",
+            desc: "The largest villa at Amare5 and the only one of its kind. Three bedrooms, a private pool, a jacuzzi and an outdoor fireplace, with the sea in view, for up to six adults.",
+            facilities: [
+              { title: "Outdoors", items: ["Private pool", "Jacuzzi", "Terrace", "Balcony", "Outdoor seating area", "Sunbeds", "Outdoor fireplace"] },
+              { title: "Kitchen & Living", items: ["Private kitchen with kitchenware", "Refrigerator", "Wine refrigerator", "Dining table", "Living room", "4 flat-screen TVs"] },
+              { title: "Comfort", items: ["Air conditioning", "Air purifiers", "Free WiFi", "Safe", "Clothes rack", "Free private parking", "Non-smoking villa"] },
+            ],
           },
           twoBed: {
-            title: "Two Bedroom Villa",
-            desc: "An intimate retreat with its own private pool and outdoor lounge, designed for couples or small families seeking a quieter, more secluded corner of Amare5.",
+            title: "Superior Villa",
+            subtitle: "Two Bedrooms with Private Pool",
+            desc: "Two bedrooms, a private pool and a jacuzzi, with a terrace and balcony that look out to sea. There are four Superior Villas, each for up to five adults.",
+            facilities: [
+              { title: "Outdoors", items: ["Private pool", "Jacuzzi", "Terrace", "Balcony", "Outdoor seating area", "Sunbeds"] },
+              { title: "Kitchen & Living", items: ["Private kitchen with kitchenware", "Refrigerator", "Wine refrigerator", "Dining table", "Living room", "3 flat-screen TVs"] },
+              { title: "Comfort", items: ["Air conditioning", "Air purifiers", "Free WiFi", "Safe", "Clothes rack", "Free private parking", "Non-smoking villa"] },
+            ],
           },
         },
         amenities: {
@@ -246,6 +185,7 @@ export const translations = {
         },
         discoverTitle: "Discover More at Amare5",
         backHome: "Back to Home",
+        directions: "Get directions",
       },
       architecture: {
         heroTitle: "Architecture",
@@ -357,6 +297,19 @@ export const translations = {
           link2: "Contact our reservations team",
         },
       },
+      wellness: {
+        title: "Amare5 Wellness",
+        subtitle: "Stillness by the Sea",
+        intro: "Wellness at Amare5 is unhurried and private: the sound of the Aegean, the scent of pine, a pool of your own and treatments brought to your villa, for body, mind and spirit as one.",
+        pillars: [
+          { title: "Body", desc: "In-villa treatments drawn from the healing traditions of the Mediterranean." },
+          { title: "Mind", desc: "Quiet walks through pine forests and along the coast of Thassos." },
+          { title: "Spirit", desc: "Slow evenings under the stars, with the sea just steps away." },
+        ],
+        ritualsTitle: "Explore the Rituals",
+        ritualsIntro: "From the first swim of the morning to the last light of the evening, shape each day around the way you want to feel.",
+        nourishTitle: "Nourish",
+      },
       gallery: {
         heroTitle: "Gallery",
         heroSubtitle: "Moments of Amare",
@@ -395,11 +348,24 @@ export const translations = {
       villas: "Βίλες",
       architecture: "Αρχιτεκτονική",
       experiences: "Εμπειρίες",
+      wellness: "Ευεξία",
       dining: "Γαστρονομία",
       gallery: "Γκαλερί",
       contact: "Επικοινωνία",
       bookNow: "Κράτηση",
       close: "Κλείσιμο",
+    },
+    night: {
+      label: "Μετά τη Δύση",
+      title: "Όταν Ανάβουν τα Φώτα",
+      body: "Καθώς πέφτει η νύχτα στα Λιμενάρια, οι πισίνες φωτίζονται και ανάβει η φωτιά στο καθιστικό του κήπου. Η μέρα χαμηλώνει ρυθμό και μένει μόνο ο ήχος της θάλασσας.",
+    },
+    search: {
+      label: "Αναζήτηση",
+      placeholder: "Τι αναζητάτε;",
+      suggestions: "Προτάσεις",
+      results: "Αποτελέσματα",
+      empty: "Δεν βρέθηκαν αποτελέσματα",
     },
     hero: {
       location: "Θάσος, Ελλάδα",
@@ -488,98 +454,6 @@ export const translations = {
       terms: "Όροι & Προϋποθέσεις",
       copyright: "2026 © Amare5 Boutique Villas, Θάσος. Με επιφύλαξη παντός δικαιώματος.",
     },
-    villas: {
-      thalassa: {
-        name: "Βίλα Θάλασσα",
-        slug: "thalassa",
-        desc: "Ιδιωτική πισίνα · Θέα θάλασσα · 85τ.μ.",
-        tagline: "Εκεί που η θάλασσα συναντά τα όνειρά σας",
-        details:
-          "Τοποθετημένη στην άκρη του συγκροτήματος με αδιάκοπη θέα στο Αιγαίο, η Βίλα Θάλασσα είναι η υπέρτατη έκφραση της παραθαλάσσιας πολυτέλειας. Η βίλα προσφέρει μια αδιάλειπτη σύνδεση μεταξύ εσωτερικής άνεσης και του ατελείωτου γαλάζιου ορίζοντα.",
-        details2:
-          "Ο ανοιχτός χώρος διαβίωσης ρέει στη βεράντα, όπου η πισίνα απείρου φαίνεται να συγχωνεύεται με το Αιγαίο. Τοίχοι από φυσική πέτρα, λευκό λινό και ξύλινες λεπτομέρειες δημιουργούν μια ατμόσφαιρα γαλήνιας μεσογειακής κομψότητας.",
-        features: [
-          "85τ.μ. εσωτερικός χώρος",
-          "Ιδιωτική πισίνα απείρου",
-          "Πανοραμική θέα θάλασσα",
-          "King-size κρεβάτι",
-          "Βεράντα τραπεζαρίας",
-          "Πέτρινο μπάνιο",
-        ],
-      },
-      petra: {
-        name: "Βίλα Πέτρα",
-        slug: "petra",
-        desc: "Ιδιωτική πισίνα · Θέα κήπο · 78τ.μ.",
-        tagline: "Πέτρα, χώμα και άρωμα πεύκου",
-        details:
-          "Η Βίλα Πέτρα παίρνει το όνομά της από την τοπική πέτρα που ορίζει τον χαρακτήρα της. Χωμένη σε ένα καταπράσινο κήπο, προσφέρει μια αίσθηση πλήρους ιδιωτικότητας και σύνδεσης με τη φύση.",
-        details2:
-          "Ένα μονοπάτι μέσα από τον κήπο οδηγεί στη βεράντα της ιδιωτικής πισίνας, σκιασμένη από μια πέργκολα γιασεμί. Το εσωτερικό, με τη γήινη παλέτα και τα χειροτεχνικά έπιπλα, μοιάζει με μυστικό καταφύγιο λαξευμένο στην πλαγιά.",
-        features: [
-          "78τ.μ. εσωτερικός χώρος",
-          "Ιδιωτική πισίνα",
-          "Θέα κήπο",
-          "King-size κρεβάτι",
-          "Σκιερή βεράντα πέργκολα",
-          "Υπαίθριο ντους",
-        ],
-      },
-      elia: {
-        name: "Βίλα Ελιά",
-        slug: "elia",
-        desc: "Ιδιωτική πισίνα · Πανοραμική θέα · 92τ.μ.",
-        tagline: "Το μεγάλο πανόραμα του Αιγαίου",
-        details:
-          "Η μεγαλύτερη από τις πέντε βίλες, η Βίλα Ελιά — που πήρε το όνομά της από το αρχαίο ελαιόδεντρο — έχει εκπληκτική πανοραμική θέα 180° στη θάλασσα και την ακτογραμμή. Οι μεγάλες διαστάσεις και ο διαχρονικός σχεδιασμός της την καθιστούν ιδανική καταφύγιο.",
-        details2:
-          "Μια φαρδιά βεράντα που αγκαλιάζει ολόκληρο το πλάτος της βίλας, με επιμήκη πισίνα απείρου, δημιουργεί έναν αδιάκοπο διάλογο μεταξύ αρχιτεκτονικής και ορίζοντα. Η εσωτερική κουζίνα ανοίγει πλήρως στον υπαίθριο χώρο φαγητού.",
-        features: [
-          "92τ.μ. εσωτερικός χώρος",
-          "Ιδιωτική πισίνα απείρου",
-          "Πανοραμική θέα 180°",
-          "King-size κρεβάτι + daybed",
-          "Βεράντα καθισμάτων",
-          "Υπαίθρια κουζίνα & τραπεζαρία",
-        ],
-      },
-      helios: {
-        name: "Βίλα Ήλιος",
-        slug: "helios",
-        desc: "Ιδιωτική πισίνα · Θέα θάλασσα · 88τ.μ.",
-        tagline: "Μπανθισμένη στο χρυσό μεσογειακό φως",
-        details:
-          "Προσανατολισμένη να αιχμαλωτίζει το πρώτο φως της αυγής και τις χρυσές αποχρώσεις του ηλιοβασιλέματος, η Βίλα Ήλιος είναι ένα ηλιόλουστο καταφύγιο. Διαθέτει γυάλινα πανέλα που πλημμυρίζουν τον εσωτερικό χώρο με φυσικό φως.",
-        details2:
-          "Το χαμάμ μπάνιο, ντυμένο ολόκληρο με γυαλισμένο μάρμαρο Θάσου, προσφέρει ένα spa εντός της βίλας. Μια αποκλειστική βεράντα ηλιοθεραπείας εκτείνεται από την πισίνα, τοποθετημένη ιδανικά για να ακολουθεί την τροχιά του ήλιου.",
-        features: [
-          "88τ.μ. εσωτερικός χώρος",
-          "Ιδιωτική πισίνα",
-          "Άμεση θέα θάλασσα",
-          "King-size κρεβάτι",
-          "Βεράντα ηλιοθεραπείας",
-          "Χαμάμ μπάνιο",
-        ],
-      },
-      selene: {
-        name: "Βίλα Σελήνη",
-        slug: "selene",
-        desc: "Ιδιωτική πισίνα · Θέα λόφο · 80τ.μ.",
-        tagline: "Γαλήνη κάτω από τα αστέρια",
-        details:
-          "Χωμένη στην πλαγιά για μέγιστη ιδιωτικότητα, η Βίλα Σελήνη — η θεά της σελήνης — προσφέρει μια μυστηριακή αίσθηση απομόνωσης. Καθώς πέφτει το βράδυ, η πλαγιά ζωντανεύει με το άρωμα αγριόχορτων και το απαλό φως των αστεριών.",
-        details2:
-          "Η ιδιωτική εστία στη βεράντα κάνει τη Βίλα Σελήνη μοναδική ανάμεσα στις πέντε. Σχεδιασμένη για βραδιές κάτω από τον ουρανό, με χειροποίητο πέτρινο χώρο καθισμάτων και θέα που εκτείνεται μακριά πάνω από το Αιγαίο.",
-        features: [
-          "80τ.μ. εσωτερικός χώρος",
-          "Ιδιωτική πισίνα",
-          "Θέα λόφου & θάλασσα",
-          "King-size κρεβάτι",
-          "Βεράντα αστροθέασης",
-          "Υπαίθρια εστία",
-        ],
-      },
-    },
     pages: {
       villas: {
         heroTitle: "Οι Βίλες μας",
@@ -595,14 +469,32 @@ export const translations = {
         exploreVilla: "Εξερευνήστε τη Βίλα",
         accommodationLabel: "Καταλύματα",
         viewAllAccommodation: "Δείτε όλα τα καταλύματα",
+        facilitiesTitle: "Παροχές Βίλας",
+        specs: {
+          bedrooms: "υπνοδωμάτια", bathrooms: "μπάνια", guests: "άτομα", adults: "ενήλικες",
+          sizeLabel: "Εμβαδόν", bedroomsLabel: "Υπνοδωμάτια", bathroomsLabel: "Μπάνια", guestsLabel: "Χωρητικότητα",
+          viewLabel: "Θέα", seaView: "Θέα θάλασσα", unitsLabel: "Βίλες αυτού του τύπου",
+        },
         villaTypes: {
           threeBed: {
-            title: "Βίλα Τριών Υπνοδωματίων",
-            desc: "Η μεγαλύτερη από τις κατοικίες του Amare5, με πανοραμική θέα στη θάλασσα, ιδιωτική πισίνα απείρου και περιμετρική βεράντα ιδανική για οικογενειακές συγκεντρώσεις και ήρεμα βράδια.",
+            title: "Executive Villa",
+            subtitle: "Τρία Υπνοδωμάτια με Ιδιωτική Πισίνα",
+            desc: "Η μεγαλύτερη βίλα του Amare5 και η μοναδική του είδους της. Τρία υπνοδωμάτια, ιδιωτική πισίνα, jacuzzi και εξωτερικό τζάκι με θέα στη θάλασσα, για έως έξι ενήλικες.",
+            facilities: [
+              { title: "Εξωτερικοί Χώροι", items: ["Ιδιωτική πισίνα", "Jacuzzi", "Βεράντα", "Μπαλκόνι", "Υπαίθριο καθιστικό", "Ξαπλώστρες", "Εξωτερικό τζάκι"] },
+              { title: "Κουζίνα & Καθιστικό", items: ["Ιδιωτική κουζίνα με σκεύη", "Ψυγείο", "Συντηρητής κρασιών", "Τραπεζαρία", "Καθιστικό", "4 τηλεοράσεις επίπεδης οθόνης"] },
+              { title: "Άνεση", items: ["Κλιματισμός", "Καθαριστές αέρα", "Δωρεάν WiFi", "Χρηματοκιβώτιο", "Κρεμάστρα ρούχων", "Δωρεάν ιδιωτικό πάρκινγκ", "Βίλα μη καπνιζόντων"] },
+            ],
           },
           twoBed: {
-            title: "Βίλα Δύο Υπνοδωματίων",
-            desc: "Ένα οικείο καταφύγιο με τη δική του ιδιωτική πισίνα και υπαίθριο καθιστικό, σχεδιασμένο για ζευγάρια ή μικρές οικογένειες που αναζητούν μια πιο ήσυχη γωνιά του Amare5.",
+            title: "Superior Villa",
+            subtitle: "Δύο Υπνοδωμάτια με Ιδιωτική Πισίνα",
+            desc: "Δύο υπνοδωμάτια, ιδιωτική πισίνα και jacuzzi, με βεράντα και μπαλκόνι που κοιτούν τη θάλασσα. Υπάρχουν τέσσερις Superior Villas, η καθεμία για έως πέντε ενήλικες.",
+            facilities: [
+              { title: "Εξωτερικοί Χώροι", items: ["Ιδιωτική πισίνα", "Jacuzzi", "Βεράντα", "Μπαλκόνι", "Υπαίθριο καθιστικό", "Ξαπλώστρες"] },
+              { title: "Κουζίνα & Καθιστικό", items: ["Ιδιωτική κουζίνα με σκεύη", "Ψυγείο", "Συντηρητής κρασιών", "Τραπεζαρία", "Καθιστικό", "3 τηλεοράσεις επίπεδης οθόνης"] },
+              { title: "Άνεση", items: ["Κλιματισμός", "Καθαριστές αέρα", "Δωρεάν WiFi", "Χρηματοκιβώτιο", "Κρεμάστρα ρούχων", "Δωρεάν ιδιωτικό πάρκινγκ", "Βίλα μη καπνιζόντων"] },
+            ],
           },
         },
         amenities: {
@@ -634,6 +526,7 @@ export const translations = {
         },
         discoverTitle: "Ανακαλύψτε Περισσότερα στο Amare5",
         backHome: "Επιστροφή στην Αρχική",
+        directions: "Οδηγίες διαδρομής",
       },
       architecture: {
         heroTitle: "Αρχιτεκτονική",
@@ -744,6 +637,19 @@ export const translations = {
           link1: "Ελέγξτε διαθεσιμότητα",
           link2: "Επικοινωνήστε με την ομάδα κρατήσεων",
         },
+      },
+      wellness: {
+        title: "Amare5 Ευεξία",
+        subtitle: "Γαλήνη δίπλα στη Θάλασσα",
+        intro: "Η ευεξία στο Amare5 είναι αβίαστη και ιδιωτική: ο ήχος του Αιγαίου, το άρωμα του πεύκου, η δική σας πισίνα και θεραπείες που έρχονται στη βίλα σας, για σώμα, νου και πνεύμα μαζί.",
+        pillars: [
+          { title: "Σώμα", desc: "Θεραπείες στη βίλα σας, εμπνευσμένες από τις παραδόσεις της Μεσογείου." },
+          { title: "Νους", desc: "Ήσυχες βόλτες σε πευκοδάση και στην ακτή της Θάσου." },
+          { title: "Πνεύμα", desc: "Αργά βράδια κάτω από τα αστέρια, με τη θάλασσα λίγα βήματα μακριά." },
+        ],
+        ritualsTitle: "Ανακαλύψτε τις Τελετουργίες",
+        ritualsIntro: "Από την πρώτη βουτιά του πρωινού ως το τελευταίο φως της μέρας, χτίστε κάθε μέρα γύρω από το πώς θέλετε να νιώθετε.",
+        nourishTitle: "Θρέψη",
       },
       gallery: {
         heroTitle: "Γκαλερί",

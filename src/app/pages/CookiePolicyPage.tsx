@@ -4,33 +4,31 @@ const overlineStyle: React.CSSProperties = {
   fontFamily: "'Afjat Trends', sans-serif",
   fontSize: "10px",
   fontWeight: 500,
-  letterSpacing: "0.35em",
+  letterSpacing: "0.2em",
   textTransform: "uppercase",
-  color: "#9A8B7A",
+  color: "#585858",
 };
 
 const sectionHeadingStyle: React.CSSProperties = {
   fontFamily: "'Afjat Trends', serif",
   fontSize: "22px",
   fontWeight: 400,
-  color: "#3a3028",
-  borderLeft: "1px solid #9A8B7A",
-  paddingLeft: "1rem",
+  color: "#313131",
   marginBottom: "1rem",
 };
 
 const bodyStyle: React.CSSProperties = {
   fontFamily: "'Nanum Myeongjo', serif",
-  fontSize: "15px",
-  color: "#3a3028",
-  lineHeight: 2,
+  fontSize: "14px",
+  color: "#313131",
+  lineHeight: 1.8,
   opacity: 0.8,
 };
 
 const lastUpdatedStyle: React.CSSProperties = {
   fontFamily: "'Afjat Trends', sans-serif",
   fontSize: "10px",
-  color: "#9A8B7A",
+  color: "#585858",
 };
 
 const subHeadingStyle: React.CSSProperties = {
@@ -39,11 +37,11 @@ const subHeadingStyle: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: "0.2em",
   textTransform: "uppercase",
-  color: "#9A8B7A",
+  color: "#585858",
   marginBottom: "0.5rem",
 };
 
-const dividerClass = "border-t border-[#3a3028]/8 my-10";
+const dividerClass = "border-t border-[#313131]/8 my-10";
 
 export function CookiePolicyPage() {
   useLanguage();
@@ -61,9 +59,9 @@ export function CookiePolicyPage() {
         <h1
           style={{
             fontFamily: "'Afjat Trends', serif",
-            fontSize: "clamp(36px, 5vw, 64px)",
+            fontSize: "clamp(26px, 2.6vw, 38px)",
             fontWeight: 400,
-            color: "#3a3028",
+            color: "#313131",
             lineHeight: 1.15,
           }}
         >

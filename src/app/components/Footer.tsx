@@ -1,179 +1,88 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { useLanguage } from "../context/LanguageContext";
+import { CARD_TITLE, GUTTER } from "./editorial";
 import logoImg from "../../assets/d70a7dfdc5b2fbaf4173fce891e3d6e1089d971c.png";
 import mushroomLogo from "../../assets/MUSHROOM_WHITE web.png";
+
+const TEXT = { fontFamily: "'Nanum Myeongjo', serif", fontSize: "13px", lineHeight: 1.9, color: "#585858" } as const;
+const linkClass = "hover:text-[#313131] hover:underline underline-offset-4";
 
 export function Footer() {
   const [email, setEmail] = useState("");
   const { t } = useLanguage();
 
+  const pages = [
+    { label: t.nav.villas, href: "/villas" },
+    { label: t.nav.experiences, href: "/experiences" },
+    { label: t.nav.wellness, href: "/wellness" },
+    { label: t.nav.dining, href: "/dining" },
+    { label: t.nav.gallery, href: "/gallery" },
+    { label: t.nav.contact, href: "/contact" },
+    { label: t.nav.bookNow, href: "/book" },
+  ];
+  const legal = [
+    { label: t.footer.privacyPolicy, href: "/privacy" },
+    { label: t.footer.cookiePolicy, href: "/cookies" },
+    { label: t.footer.terms, href: "/terms" },
+  ];
+
   return (
-    <footer id="contact" className="pt-10 md:pt-14 pb-8 px-6 md:px-16" style={{ backgroundColor: "#3a3028" }}>
-      <div className="max-w-5xl mx-auto">
-        {/* Logo */}
-        <div className="text-center mb-10">
-          <Link to="/">
-            <img
-              src={logoImg}
-              alt="Amare5 Thassos Exclusive Villas"
-              className="h-32 md:h-44 w-auto mx-auto brightness-0 invert opacity-80"
-            />
-          </Link>
+    <footer id="contact" className="pb-28 md:pb-10" style={{ backgroundColor: "#FFFFFF", paddingInline: GUTTER, paddingTop: "56px" }}>
+      {/* Newsletter */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[#313131]/12">
+        <h2 style={CARD_TITLE}>{t.footer.stayInTouch}</h2>
+        <div className="flex items-end gap-4 w-full md:max-w-[460px]">
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={t.footer.emailPlaceholder}
+            aria-label={t.footer.emailPlaceholder}
+            className="flex-1 min-w-0 bg-transparent border-b border-[#313131]/30 py-2.5 outline-none focus:border-[#313131] placeholder:text-[#585858]"
+            style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "16px", color: "#313131" }}
+          />
+          <button type="button" className="am-button">{t.footer.subscribe}</button>
         </div>
-        <div className="w-12 h-px bg-white/20 mx-auto mb-10" />
+      </div>
 
-        {/* Newsletter */}
-        <div className="max-w-md mx-auto mb-16">
-          <p
-            className="text-center mb-5 uppercase tracking-[0.3em] text-white/50"
-            style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-          >
-            {t.footer.stayInTouch}
-          </p>
-          <div className="flex gap-2">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t.footer.emailPlaceholder}
-              className="flex-1 bg-transparent border-b border-white/20 px-2 py-2 outline-none text-white placeholder:text-white/30"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "13px" }}
-            />
-            <button
-              className="uppercase tracking-[0.3em] border border-white/20 px-5 py-2 text-white/70 hover:text-white hover:border-white/40 transition-colors"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-            >
-              {t.footer.subscribe}
-            </button>
-          </div>
-        </div>
-
-        {/* Nav links */}
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 mb-12">
-          {[
-            { label: t.nav.villas, href: "/villas" },
-            { label: t.nav.experiences, href: "/experiences" },
-            // { label: t.nav.dining, href: "/dining" },
-            { label: t.nav.gallery, href: "/gallery" },
-            { label: t.nav.contact, href: "/contact" },
-            { label: t.nav.bookNow, href: "/book" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              className="text-white/40 hover:text-white/80 transition-colors uppercase tracking-[0.25em]"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "9px", fontWeight: 500 }}
-            >
-              {item.label}
-            </Link>
+      {/* Columns */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-12">
+        <ul style={TEXT}>
+          {pages.map((item) => (
+            <li key={item.href}><Link to={item.href} viewTransition className={linkClass}>{item.label}</Link></li>
           ))}
-        </div>
-
-        {/* Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16 text-center md:text-left">
-          <div>
-            <p
-              className="uppercase tracking-[0.3em] mb-4 text-white/40"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-            >
-              {t.footer.locationLabel}
-            </p>
-            <p
-              className="text-white/60"
-              style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "14px", lineHeight: 2 }}
-            >
-              {t.footer.locationLine1}
-              <br />
-              {t.footer.locationLine2}
-            </p>
-          </div>
-          <div>
-            <p
-              className="uppercase tracking-[0.3em] mb-4 text-white/40"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-            >
-              {t.footer.contactLabel}
-            </p>
-            <p
-              className="text-white/60"
-              style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "14px", lineHeight: 2 }}
-            >
-              T: +30 2593 000000
-              <br />
-              E: info@amare5.gr
-            </p>
-          </div>
-          <div>
-            <p
-              className="uppercase tracking-[0.3em] mb-4 text-white/40"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-            >
-              {t.footer.followUsLabel}
-            </p>
-            <div className="flex gap-4 justify-center md:justify-start">
-              {["Instagram", "Facebook"].map((social) => (
-                <a
-                  key={social}
-                  href="#"
-                  className="text-white/60 hover:text-white transition-colors"
-                  style={{
-                    fontFamily: "'Nanum Myeongjo', serif",
-                    fontSize: "14px",
-                  }}
-                >
-                  {social}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Links */}
-        <div className="flex flex-wrap justify-center gap-6 mb-8">
-          {[
-            { label: t.footer.privacyPolicy, href: "/privacy" },
-            { label: t.footer.cookiePolicy, href: "/cookies" },
-            { label: t.footer.terms, href: "/terms" },
-          ].map((link) => (
-            <Link
-              key={link.label}
-              to={link.href}
-              viewTransition
-              className="text-white/30 hover:text-white/60 transition-colors"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 400 }}
-            >
-              {link.label}
-            </Link>
+        </ul>
+        <ul style={TEXT}>
+          {legal.map((item) => (
+            <li key={item.href}><Link to={item.href} viewTransition className={linkClass}>{item.label}</Link></li>
           ))}
+        </ul>
+        <div style={TEXT}>
+          <h3 className="mb-2" style={{ ...CARD_TITLE, fontSize: "16px" }}>{t.footer.locationLabel}</h3>
+          <p>{t.footer.locationLine1}<br />{t.footer.locationLine2}</p>
         </div>
-
-        <div className="border-t border-white/10 pt-6 flex flex-col items-center gap-4">
-          <p
-            className="text-center text-white/25"
-            style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px" }}
-          >
-            {t.footer.copyright}
+        <div style={TEXT}>
+          <h3 className="mb-2" style={{ ...CARD_TITLE, fontSize: "16px" }}>{t.footer.contactLabel}</h3>
+          <p>
+            <a href="tel:+302593000000" className={linkClass}>+30 2593 000000</a><br />
+            <a href="mailto:info@amare5.gr" className={linkClass}>info@amare5.gr</a>
           </p>
-          <a
-            href="https://www.mushroomdesign.gr/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 opacity-30 hover:opacity-60 transition-opacity duration-300"
-          >
-            <span
-              className="text-white uppercase tracking-[0.3em]"
-              style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "9px", fontWeight: 500 }}
-            >
-              Powered by
-            </span>
-            <img
-              src={mushroomLogo}
-              alt="Mushroom Design"
-              style={{ height: "18px", width: "auto" }}
-            />
-          </a>
         </div>
+      </div>
+
+      {/* Base line */}
+      <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-[#313131]/12" style={{ ...TEXT, fontSize: "12px" }}>
+        <Link to="/"><img src={logoImg} alt="Amare5 Thassos Exclusive Villas" className="h-20 w-auto brightness-0 opacity-80" /></Link>
+        <div className="flex gap-6">
+          {["Instagram", "Facebook"].map((social) => <a key={social} href="#" className={linkClass}>{social}</a>)}
+        </div>
+        <p className="text-center">{t.footer.copyright}</p>
+        {/* rel leaves out "noreferrer" so Mushroom's analytics can see visits from this site */}
+        <a href="https://www.mushroomdesign.gr/" target="_blank" rel="noopener" className="group flex items-center gap-3">
+          <span className="group-hover:text-[#313131] group-hover:underline underline-offset-4">Designed &amp; Developed by Mushroom Strategic Design</span>
+          <img src={mushroomLogo} alt="" className="shrink-0" style={{ height: "18px", width: "auto", filter: "brightness(0)" }} />
+        </a>
       </div>
     </footer>
   );

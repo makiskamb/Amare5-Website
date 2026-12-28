@@ -1,10 +1,27 @@
-import { useState, useEffect, type CSSProperties } from "react";
+import { useCallback, useState, useEffect, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router";
 import { useLanguage } from "../context/LanguageContext";
+import { SearchPanel } from "./SearchPanel";
 import logoImg from "../../assets/d70a7dfdc5b2fbaf4173fce891e3d6e1089d971c.png";
+
+function SearchButton({ open, label, onClick, className }: { open: boolean; label: string; onClick: () => void; className: string }) {
+  return (
+    <button type="button" onClick={onClick} aria-label={label} aria-expanded={open} className={`p-2 hover:opacity-60 transition-opacity ${className}`}>
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#313131" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
+        {open ? <path d="M3 3l11 11M14 3L3 14" /> : <><circle cx="7" cy="7" r="5.5" /><path d="M11.2 11.2L16 16" /></>}
+      </svg>
+    </button>
+  );
+}
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const toggleSearch = () => {
+    setMenuOpen(false);
+    setSearchOpen((open) => !open);
+  };
   const [scrolled, setScrolled] = useState(false);
   const { t, lang, setLang } = useLanguage();
   const location = useLocation();
@@ -18,13 +35,14 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setSearchOpen(false);
   }, [location.pathname]);
 
   // Lock body scroll when menu is open
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen || searchOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
+  }, [menuOpen, searchOpen]);
 
   // No page has full-bleed content behind the fixed header anymore —
   // always render the light-bg / dark-text style.
@@ -42,6 +60,7 @@ export function Header() {
     { label: t.nav.home,          href: "/" },
     { label: t.nav.villas,        href: "/villas" },
     { label: t.nav.experiences,   href: "/experiences" },
+    { label: t.nav.wellness,      href: "/wellness" },
     { label: t.nav.gallery,       href: "/gallery" },
     // { label: t.nav.architecture,  href: "/architecture" },
     // { label: t.nav.dining,      href: "/dining" },
@@ -81,25 +100,26 @@ export function Header() {
         }}
       >
         {/* Hamburger + label — always visible, whole group clickable */}
+        <div className="flex items-center gap-5">
         <label className="flex items-center gap-3 cursor-pointer" aria-label="Toggle menu">
           <span className={`burger${textLight && !menuOpen ? " light" : ""}`}>
             <input
               type="checkbox"
               checked={menuOpen}
-              onChange={(e) => setMenuOpen(e.target.checked)}
+              onChange={(e) => { setSearchOpen(false); setMenuOpen(e.target.checked); }}
             />
             <span />
             <span />
             <span />
           </span>
-          <span className="relative inline-block" style={{ width: "34px", height: "12px" }}>
+          <span className="relative inline-block" style={{ minWidth: "52px", height: "12px" }}>
             <span
               className="absolute inset-0 uppercase tracking-[0.3em] transition-all duration-300 ease-in-out"
               style={{
                 fontFamily: "'Afjat Trends', sans-serif",
                 fontSize: "10px",
                 fontWeight: 500,
-                color: textLight ? "white" : "#3a3028",
+                color: textLight ? "white" : "#313131",
                 opacity: menuOpen ? 0 : 1,
                 transform: menuOpen ? "translateY(-4px)" : "translateY(0)",
               }}
@@ -112,7 +132,7 @@ export function Header() {
                 fontFamily: "'Afjat Trends', sans-serif",
                 fontSize: "10px",
                 fontWeight: 500,
-                color: textLight ? "white" : "#3a3028",
+                color: textLight ? "white" : "#313131",
                 opacity: menuOpen ? 1 : 0,
                 transform: menuOpen ? "translateY(0)" : "translateY(4px)",
               }}
@@ -121,25 +141,30 @@ export function Header() {
             </span>
           </span>
         </label>
+        <SearchButton open={searchOpen} label={searchOpen ? t.nav.close : t.search.label} onClick={toggleSearch} className="max-md:hidden" />
+        </div>
 
         {/* Right: Book Now — hidden on mobile, visible md+ */}
         <div className="flex items-center gap-4">
+          <SearchButton open={searchOpen} label={searchOpen ? t.nav.close : t.search.label} onClick={toggleSearch} className="md:hidden -mr-2" />
           <Link
             to="/book"
             viewTransition
-            className="hidden md:inline-block tracking-[0.35em] uppercase pb-1 transition-all duration-500"
-            style={{
-              fontFamily: "'Afjat Trends', sans-serif",
-              fontSize: "10px",
-              fontWeight: 500,
-              color: textLight ? "white" : "#3a3028",
-              borderBottom: textLight ? "1px solid rgba(255,255,255,0.45)" : "1px solid rgba(58,48,40,0.35)",
-            }}
+            className="am-button max-md:hidden"
           >
             {t.nav.bookNow}
           </Link>
         </div>
       </header>
+
+      {searchOpen && <SearchPanel onClose={closeSearch} />}
+
+      {/* ── Mobile booking bar ── */}
+      {!menuOpen && location.pathname !== "/book" && (
+        <Link to="/book" viewTransition className="am-button md:hidden fixed left-3 right-3 z-[90] text-center" style={{ bottom: "calc(12px + env(safe-area-inset-bottom, 0px))" }}>
+          {t.nav.bookNow}
+        </Link>
+      )}
 
       {/* ── Full-screen Menu Overlay ── */}
       <div
@@ -152,17 +177,17 @@ export function Header() {
         <div className="am-header-bar" style={cssVars} />
 
         {/* Nav links */}
-        <nav className="flex flex-col items-center justify-center h-[calc(100%-88px)] gap-1">
+        <nav className="flex flex-col items-start pt-10 h-[calc(100%-88px)] overflow-y-auto gap-1" style={{ paddingInline: "clamp(24px, 7vw, 120px)" }}>
           {navItems.map((item, i) => (
             <Link
               key={item.href}
               to={item.href}
               viewTransition
               onClick={() => setMenuOpen(false)}
-              className={`group relative text-[#3a3028] py-2 transition-all duration-300 hover:tracking-widest hover:opacity-60${menuOpen ? " am-menu-item" : ""}`}
+              className={`group relative text-[#313131] py-2 transition-all duration-300 hover:opacity-60${menuOpen ? " am-menu-item" : ""}`}
               style={{
                 fontFamily: "'Afjat Trends', serif",
-                fontSize: "clamp(32px, 5vw, 56px)",
+                fontSize: "clamp(24px, 2.6vw, 36px)",
                 fontWeight: 400,
                 letterSpacing: "0.02em",
                 animationDelay: menuOpen ? `${i * 0.07}s` : "0s",
@@ -171,7 +196,7 @@ export function Header() {
               <span className="relative inline-block">
                 {item.label}
                 <span
-                  className="absolute left-0 -bottom-1 h-px bg-[#3a3028] w-0 group-hover:w-full transition-all duration-500 ease-out"
+                  className="absolute left-0 -bottom-1 h-px bg-[#313131] w-0 group-hover:w-full transition-all duration-500 ease-out"
                 />
               </span>
             </Link>
@@ -181,8 +206,8 @@ export function Header() {
             to="/book"
             viewTransition
             onClick={() => setMenuOpen(false)}
-            className={`mt-8 uppercase tracking-[0.35em] border border-[#3a3028]/30 px-10 py-3 hover:bg-[#3a3028] hover:text-white transition-all duration-300${menuOpen ? " am-menu-item" : ""}`}
-            style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500, color: "#3a3028", animationDelay: menuOpen ? `${navItems.length * 0.07}s` : "0s" }}
+            className={`mt-8 am-button${menuOpen ? " am-menu-item" : ""}`}
+            style={{ animationDelay: menuOpen ? `${navItems.length * 0.07}s` : "0s" }}
           >
             {t.nav.bookNow}
           </Link>
@@ -202,18 +227,18 @@ export function Header() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#9A8B7A] hover:text-[#3a3028] transition-colors duration-300"
+                className="text-[#585858] hover:text-[#313131] transition-colors duration-300"
                 style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "13px" }}
               >
                 {label}
               </a>
             ))}
 
-            <span className="w-px h-3 bg-[#3a3028]/20" />
+            <span className="w-px h-3 bg-[#313131]/20" />
 
             <button
               onClick={() => setLang(lang === "en" ? "gr" : "en")}
-              className="uppercase tracking-[0.25em] text-[#9A8B7A] hover:text-[#3a3028] transition-colors duration-300"
+              className="uppercase tracking-[0.25em] text-[#585858] hover:text-[#313131] transition-colors duration-300"
               style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
             >
               {lang === "en" ? "ΕΛ" : "EN"}

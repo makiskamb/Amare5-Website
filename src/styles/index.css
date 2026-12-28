@@ -185,7 +185,7 @@ html { scrollbar-gutter: stable; }
   position: absolute;
   height: 1.5px;
   width: 100%;
-  background: #3a3028;
+  background: #313131;
   border-radius: 9px;
   opacity: 1;
   left: 0;
@@ -252,7 +252,40 @@ html { scrollbar-gutter: stable; }
 .am-hscroll::-webkit-scrollbar { display: none; }
 .am-hscroll > * { scroll-snap-align: start; }
 
+.am-swipe { cursor: grab; user-select: none; -webkit-user-select: none; overscroll-behavior-x: contain; }
+.am-swipe > * { transition: opacity 0.4s ease; }
+
 /* ── Custom scrollbar ── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: #F5F0EB; }
 ::-webkit-scrollbar-thumb { background: #9A8B7A; border-radius: 2px; }
+
+/* ── Shared page furniture ── */
+:root { --gutter: clamp(24px, 7vw, 120px); }
+
+.am-link {
+  display: inline-block;
+  font-family: 'Afjat Trends', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #313131;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgb(49 49 49 / 0.45);
+  transition: border-color 0.5s;
+}
+.am-link:hover,
+.group:hover .am-link { border-color: #313131; }
+
+.am-button {
+  display: inline-block;
+  font-family: 'Afjat Trends', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #F5F0EB;
+  background: #313131;
+  padding: 14px 32px;
+  transition: background-color 0.5s;
+}
+.am-button:hover { background: #4a4a4a; }
+@media (max-width: 767.98px) { .am-button.max-md\:hidden { display: none; } }
+@media (min-width: 768px) { .am-button.md\:hidden { display: none; } }

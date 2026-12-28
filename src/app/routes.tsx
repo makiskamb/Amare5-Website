@@ -5,6 +5,7 @@ import { VillasPage } from "./pages/VillasPage";
 import { VillaDetailPage } from "./pages/VillaDetailPage";
 import { DiningPage } from "./pages/DiningPage";
 import { ExperiencesPage } from "./pages/ExperiencesPage";
+import { WellnessPage } from "./pages/WellnessPage";
 import { GalleryPage } from "./pages/GalleryPage";
 import { ContactPage } from "./pages/ContactPage";
 import { BookPage } from "./pages/BookPage";
@@ -23,6 +24,7 @@ export const router = createBrowserRouter([
       { path: "villas/:slug", Component: VillaDetailPage },
       { path: "dining", Component: DiningPage },
       { path: "experiences", Component: ExperiencesPage },
+      { path: "wellness", Component: WellnessPage },
       { path: "gallery", Component: GalleryPage },
       { path: "contact", Component: ContactPage },
       { path: "book", Component: BookPage },

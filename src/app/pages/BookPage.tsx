@@ -1,13 +1,10 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { useLanguage } from "../context/LanguageContext";
 import { PageHero } from "../components/PageHero";
-import poolArea from "../../assets/f360338b40e15ac219a17663de6ea3766e5dc3d2.jpg";
-import aerialView from "../../assets/c9bb529b302b3d2b068711779b6d02c3a4cf6ff6.jpg";
-import beachfrontView from "../../assets/10d9b78e35f7da071d6b0b3f2c0cfaa201fcca30.jpg";
-import firePitLounge from "../../assets/7742f09983c1ef2d446f89278e9befaba32eae6e.jpg";
-import diningArea from "../../assets/2717ed628ed4f4d73050575531c0e1a3eac316c6.jpg";
-
-const villaImages = [beachfrontView, poolArea, aerialView, firePitLounge, diningArea];
+import { BODY, CARD_TITLE, FIELD_CLASS, FIELD_STYLE, Field, GUTTER, LABEL, PAPER, SECTION_GAP, SECTION_TITLE } from "../components/editorial";
+import { VillaSpecLine } from "../components/VillaSpecs";
+import { VILLAS, VILLA_KEYS, type VillaKey } from "../villas";
 
 interface Addon {
   id: string;
@@ -55,259 +52,76 @@ const ADDONS: Addon[] = [
   },
 ];
 
-const villaKeys = ["thalassa", "petra", "elia", "helios", "selene"] as const;
-type VillaKey = typeof villaKeys[number];
-
 export function BookPage() {
   const { t, lang } = useLanguage();
   const isGr = lang === "gr";
+  const [params] = useSearchParams();
+  const villaTypes = t.pages.villas.villaTypes;
 
-  const [selectedVilla, setSelectedVilla] = useState<VillaKey | "">("");
+  const [selectedVilla, setSelectedVilla] = useState<VillaKey | "">(
+    () => VILLA_KEYS.find((key) => VILLAS[key].slug === params.get("villa")) ?? ""
+  );
   const [selectedAddons, setSelectedAddons] = useState<Set<string>>(new Set());
-  const [form, setForm] = useState({
-    checkIn: "",
-    checkOut: "",
-    guests: "",
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+  const [form, setForm] = useState({ checkIn: "", checkOut: "", guests: "", name: "", email: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (!next.delete(id)) next.add(id);
       return next;
     });
   };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
   };
-
-  const labelStyle: React.CSSProperties = {
-    fontFamily: "'Afjat Trends', sans-serif",
-    fontSize: "9px",
-    color: "#9A8B7A",
-    fontWeight: 500,
-    letterSpacing: "0.35em",
-    textTransform: "uppercase",
-    display: "block",
-    marginBottom: "6px",
-  };
-
-  const inputClass =
-    "w-full bg-transparent border-b border-[#3a3028]/18 py-3 outline-none focus:border-[#3a3028] transition-colors placeholder:text-[#3a3028]/25";
-
-  const inputStyle = {
-    fontFamily: "'Afjat Trends', sans-serif",
-    fontSize: "13px",
-    color: "#3a3028",
-  };
-
-  const sectionLabelStyle = {
-    fontFamily: "'Afjat Trends', sans-serif",
-    fontSize: "10px",
-    color: "#9A8B7A",
-    fontWeight: 500 as const,
-    letterSpacing: "0.5em",
-    textTransform: "uppercase" as const,
-  };
+  const field = { onChange: handleChange, className: FIELD_CLASS, style: FIELD_STYLE };
+  const sectionLabelStyle = { ...LABEL, letterSpacing: "0.2em", textTransform: "uppercase" as const };
 
   return (
-    <div style={{ backgroundColor: "#F5F0EB" }}>
+    <div style={{ backgroundColor: PAPER, paddingBottom: SECTION_GAP }}>
       <PageHero
-        image={poolArea}
         title={isGr ? "Κράτηση" : "Book Your Stay"}
         subtitle={isGr ? "Ιδιωτικές Βίλες" : "Private Villas"}
+        intro={isGr
+          ? "Επιλέξτε τη βίλα και τις ημερομηνίες σας. Θα επιβεβαιώσουμε τη διαθεσιμότητα και θα επικοινωνήσουμε μαζί σας άμεσα."
+          : "Choose your villa and travel dates. We'll confirm availability and respond promptly."}
       />
 
       {submitted ? (
-        /* ── Success state ── */
-        <section className="py-32 px-6 text-center" style={{ backgroundColor: "#F5F0EB" }}>
-          <div className="w-12 h-px bg-[#9A8B7A] mx-auto mb-8" />
-          <p
-            style={{
-              fontFamily: "'Afjat Trends', serif",
-              fontSize: "clamp(22px, 3vw, 32px)",
-              color: "#3a3028",
-              fontWeight: 400,
-              lineHeight: 1.6,
-            }}
-          >
-            {isGr
-              ? "Ευχαριστούμε για την κράτησή σας.\nΘα επικοινωνήσουμε σύντομα μαζί σας."
-              : "Thank you for your reservation request.\nWe will be in touch shortly."}
-          </p>
-          <div className="w-12 h-px bg-[#9A8B7A] mx-auto mt-8" />
-        </section>
+        <p className="text-center py-24 px-6" style={SECTION_TITLE}>
+          {isGr ? "Ευχαριστούμε για το αίτημά σας." : "Thank you for your request."}
+          <span className="block mt-4" style={BODY}>
+            {isGr ? "Θα επικοινωνήσουμε σύντομα μαζί σας." : "We will be in touch shortly."}
+          </span>
+        </p>
       ) : (
-        <form onSubmit={handleSubmit}>
-          {/* ── Intro ── */}
-          <section className="py-16 px-6 md:px-16 text-center" style={{ backgroundColor: "#F5F0EB" }}>
-            <p
-              className="max-w-xl mx-auto"
-              style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "15px", color: "#3a3028", lineHeight: 2, opacity: 0.75 }}
-            >
-              {isGr
-                ? "Επιλέξτε τη βίλα σας, τις ημερομηνίες διαμονής και τυχόν πρόσθετες υπηρεσίες. Θα επιβεβαιώσουμε τη διαθεσιμότητα και θα επικοινωνήσουμε μαζί σας άμεσα."
-                : "Choose your villa, travel dates, and any add-on experiences. We'll confirm availability and respond promptly."}
-            </p>
-          </section>
-
-          {/* ── Step 1: Villa Selection ── */}
-          <section className="px-6 md:px-16 pb-16" style={{ backgroundColor: "#F5F0EB" }}>
-            <div className="max-w-6xl mx-auto">
-              <p className="am-reveal text-center mb-10" style={sectionLabelStyle}>
-                {isGr ? "01 — Επιλογή Βίλας" : "01 — Select Your Villa"}
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
-                {villaKeys.map((key, i) => {
-                  const villa = t.villas[key];
-                  const isSelected = selectedVilla === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setSelectedVilla(isSelected ? "" : key)}
-                      className={`am-reveal am-reveal-d${i % 5 + 1} relative group overflow-hidden text-left transition-all duration-300 focus:outline-none`}
-                      style={{
-                        outline: isSelected ? "1.5px solid #3a3028" : "1.5px solid transparent",
-                      }}
-                    >
-                      {/* Image */}
-                      <div className="relative h-[200px] md:h-[260px]">
-                        <img
-                          loading="lazy"
-                          src={villaImages[i]}
-                          alt={villa.name}
-                          className="w-full h-full object-cover"
-                        />
-                        <div
-                          className={`absolute inset-0 transition-all duration-300 ${
-                            isSelected ? "bg-[#3a3028]/40" : "bg-black/20 group-hover:bg-black/10"
-                          }`}
-                        />
-                        {/* Selected tick */}
-                        {isSelected && (
-                          <div className="absolute top-3 right-3 w-6 h-6 bg-white/90 flex items-center justify-center">
-                            <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
-                              <path d="M1 5L4.5 8.5L11 1" stroke="#3a3028" strokeWidth="1.5" strokeLinecap="round"/>
-                            </svg>
-                          </div>
-                        )}
-                        {/* Index */}
-                        <span
-                          className="absolute top-3 left-3 text-white/60"
-                          style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-                        >
-                          0{i + 1}
-                        </span>
-                      </div>
-                      {/* Label */}
-                      <div
-                        className="p-4"
-                        style={{ backgroundColor: isSelected ? "#EDE8E1" : "#F5F0EB" }}
-                      >
-                        <p
-                          style={{
-                            fontFamily: "'Afjat Trends', serif",
-                            fontSize: "16px",
-                            color: "#3a3028",
-                            fontWeight: 400,
-                            lineHeight: 1.2,
-                            marginBottom: "4px",
-                          }}
-                        >
-                          {villa.name}
-                        </p>
-                        <p
-                          style={{
-                            fontFamily: "'Afjat Trends', sans-serif",
-                            fontSize: "10px",
-                            color: "#9A8B7A",
-                          }}
-                        >
-                          {villa.desc}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-              {selectedVilla && (
-                <p
-                  className="text-center mt-6"
-                  style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", color: "#9A8B7A", letterSpacing: "0.1em" }}
-                >
-                  {isGr ? "Επιλέξατε:" : "Selected:"}{" "}
-                  <span style={{ color: "#3a3028" }}>{t.villas[selectedVilla].name}</span>
-                </p>
-              )}
-            </div>
-          </section>
-
-          {/* ── Step 2: Dates & Guests ── */}
-          <section className="px-6 md:px-16 py-16" style={{ backgroundColor: "#EDE8E1" }}>
-            <div className="max-w-3xl mx-auto">
-              <p className="am-reveal text-center mb-10" style={sectionLabelStyle}>
-                {isGr ? "02 — Ημερομηνίες & Άτομα" : "02 — Dates & Guests"}
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <div className="am-reveal am-reveal-d1">
-                  <label style={labelStyle}>{isGr ? "Άφιξη" : "Check-In"}</label>
-                  <input
-                    type="date"
-                    name="checkIn"
-                    value={form.checkIn}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                    style={{ ...inputStyle, backgroundColor: "transparent" }}
+        <form onSubmit={handleSubmit} style={{ paddingTop: "clamp(56px, 6vw, 90px)" }}>
+          {/* Villa */}
+          <div className="am-reveal grid grid-cols-1 md:grid-cols-2 gap-y-12" style={{ paddingInline: GUTTER, columnGap: "clamp(20px, 2.8vw, 44px)" }}>
+            {VILLA_KEYS.map((key) => {
+              const selected = selectedVilla === key;
+              return (
+                <button key={key} type="button" aria-pressed={selected} onClick={() => setSelectedVilla(selected ? "" : key)} className="flex flex-col items-start text-left">
+                  <img
+                    src={VILLAS[key].images[0]}
+                    alt=""
+                    style={{ width: "100%", height: "clamp(260px, 32vw, 500px)", objectFit: "cover", display: "block", outline: selected ? "1px solid #313131" : "none", outlineOffset: "8px" }}
                   />
-                </div>
-                <div className="am-reveal am-reveal-d2">
-                  <label style={labelStyle}>{isGr ? "Αναχώρηση" : "Check-Out"}</label>
-                  <input
-                    type="date"
-                    name="checkOut"
-                    value={form.checkOut}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                    style={{ ...inputStyle, backgroundColor: "transparent" }}
-                  />
-                </div>
-                <div className="am-reveal am-reveal-d3">
-                  <label style={labelStyle}>{isGr ? "Αριθμός Ατόμων" : "Guests"}</label>
-                  <select
-                    name="guests"
-                    value={form.guests}
-                    onChange={handleChange}
-                    required
-                    className={`${inputClass} cursor-pointer`}
-                    style={{ ...inputStyle, appearance: "none", backgroundColor: "transparent" }}
-                  >
-                    <option value="">—</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                      <option key={n} value={n} style={{ backgroundColor: "#EDE8E1" }}>
-                        {n} {n === 1 ? (isGr ? "άτομο" : "guest") : (isGr ? "άτομα" : "guests")}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-          </section>
+                  <span className="mt-6 mb-2" style={CARD_TITLE}>{villaTypes[key].title}</span>
+                  <span className="mb-5" style={{ ...BODY, maxWidth: "560px", fontWeight: 400 }}>{villaTypes[key].desc}</span>
+                  <span className="mb-5"><VillaSpecLine villa={key} /></span>
+                  <span className="mt-auto am-link">{selected ? (isGr ? "Επιλέχθηκε" : "Selected") : (isGr ? "Επιλογή" : "Select")}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ height: SECTION_GAP }} />
 
           {/* ── Step 3: Add-ons ── (hidden for now) */}
           <section className="px-6 md:px-16 py-16" style={{ backgroundColor: "#F5F0EB", display: "none" }}>
@@ -317,7 +131,7 @@ export function BookPage() {
               </p>
               <p
                 className="text-center mb-12"
-                style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "14px", color: "#9A8B7A", opacity: 0.9 }}
+                style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "14px", color: "#585858", opacity: 0.9 }}
               >
                 {isGr ? "Προαιρετικά" : "Optional add-ons"}
               </p>
@@ -332,7 +146,7 @@ export function BookPage() {
                       className={`am-reveal am-reveal-d${addonIdx % 5 + 1} text-left p-8 transition-all duration-300 focus:outline-none`}
                       style={{
                         backgroundColor: isChecked ? "#EDE8E1" : "transparent",
-                        border: isChecked ? "1px solid rgba(58,48,40,0.2)" : "1px solid rgba(58,48,40,0.1)",
+                        border: isChecked ? "1px solid rgba(49,49,49,0.2)" : "1px solid rgba(49,49,49,0.1)",
                       }}
                     >
                       <div className="flex items-start justify-between gap-4 mb-4">
@@ -340,7 +154,7 @@ export function BookPage() {
                           style={{
                             fontFamily: "'Afjat Trends', serif",
                             fontSize: "17px",
-                            color: "#3a3028",
+                            color: "#313131",
                             fontWeight: 400,
                             lineHeight: 1.25,
                           }}
@@ -351,8 +165,8 @@ export function BookPage() {
                         <div
                           className="w-5 h-5 border flex-shrink-0 flex items-center justify-center transition-colors duration-200"
                           style={{
-                            borderColor: isChecked ? "#3a3028" : "rgba(58,48,40,0.25)",
-                            backgroundColor: isChecked ? "#3a3028" : "transparent",
+                            borderColor: isChecked ? "#313131" : "rgba(49,49,49,0.25)",
+                            backgroundColor: isChecked ? "#313131" : "transparent",
                           }}
                         >
                           {isChecked && (
@@ -363,7 +177,7 @@ export function BookPage() {
                         </div>
                       </div>
                       <p
-                        style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "12px", color: "#9A8B7A", lineHeight: 1.6, marginBottom: "8px" }}
+                        style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "12px", color: "#585858", lineHeight: 1.6, marginBottom: "8px" }}
                       >
                         {isGr ? addon.desc.gr : addon.desc.en}
                       </p>
@@ -371,7 +185,7 @@ export function BookPage() {
                         style={{
                           fontFamily: "'Afjat Trends', sans-serif",
                           fontSize: "11px",
-                          color: "#3a3028",
+                          color: "#313131",
                           fontWeight: 500,
                           letterSpacing: "0.05em",
                         }}
@@ -385,141 +199,54 @@ export function BookPage() {
             </div>
           </section>
 
-          {/* ── Step 4: Your Details ── */}
-          <section className="px-6 md:px-16 py-16" style={{ backgroundColor: "#EDE8E1" }}>
-            <div className="max-w-3xl mx-auto">
-              <p className="am-reveal text-center mb-10" style={sectionLabelStyle}>
-                {isGr ? "04 — Στοιχεία Επικοινωνίας" : "04 — Your Details"}
-              </p>
-              <div className="space-y-8">
-                <div className="am-reveal am-reveal-d1 grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div>
-                    <label style={labelStyle}>{isGr ? "Πλήρες Όνομα" : "Full Name"}</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      required
-                      className={inputClass}
-                      style={{ ...inputStyle, backgroundColor: "transparent" }}
-                      placeholder="—"
-                    />
-                  </div>
-                  <div>
-                    <label style={labelStyle}>{isGr ? "Τηλέφωνο" : "Phone"}</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      className={inputClass}
-                      style={{ ...inputStyle, backgroundColor: "transparent" }}
-                      placeholder="—"
-                    />
-                  </div>
-                </div>
-                <div className="am-reveal am-reveal-d2">
-                  <label style={labelStyle}>{isGr ? "Email" : "Email Address"}</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                    className={inputClass}
-                    style={{ ...inputStyle, backgroundColor: "transparent" }}
-                    placeholder="—"
-                  />
-                </div>
-                <div className="am-reveal am-reveal-d3">
-                  <label style={labelStyle}>{isGr ? "Μήνυμα ή Ειδικές Απαιτήσεις" : "Message or Special Requests"}</label>
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    rows={4}
-                    className={`${inputClass} resize-none`}
-                    style={{ ...inputStyle, backgroundColor: "transparent" }}
-                    placeholder="—"
-                  />
-                </div>
+          {/* Dates and details */}
+          <div className="am-reveal mx-auto space-y-14" style={{ paddingInline: GUTTER, maxWidth: "1040px" }}>
+            <section>
+              <h2 className="mb-8" style={SECTION_TITLE}>{isGr ? "Ημερομηνίες & Άτομα" : "Dates & Guests"}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <Field label={isGr ? "Άφιξη" : "Check-in"}><input type="date" name="checkIn" value={form.checkIn} required {...field} /></Field>
+                <Field label={isGr ? "Αναχώρηση" : "Check-out"}><input type="date" name="checkOut" min={form.checkIn || undefined} value={form.checkOut} required {...field} /></Field>
+                <Field label={isGr ? "Αριθμός Ατόμων" : "Guests"}>
+                  <select name="guests" value={form.guests} required {...field}>
+                    <option value="">–</option>
+                    {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                      <option key={n} value={n}>{n} {n === 1 ? (isGr ? "άτομο" : "guest") : (isGr ? "άτομα" : "guests")}</option>
+                    ))}
+                  </select>
+                </Field>
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* ── Summary & Submit ── */}
-          <section className="px-6 md:px-16 py-16" style={{ backgroundColor: "#3a3028" }}>
-            <div className="max-w-3xl mx-auto">
-              {/* Summary */}
-              {(selectedVilla || selectedAddons.size > 0) && (
-                <div className="mb-10 pb-10 border-b border-white/10">
-                  <p
-                    className="uppercase tracking-[0.4em] mb-6 text-white/40"
-                    style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "9px", fontWeight: 500 }}
-                  >
-                    {isGr ? "Σύνοψη Κράτησης" : "Booking Summary"}
-                  </p>
-                  {selectedVilla && (
-                    <div className="flex justify-between items-center mb-3">
-                      <span style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "15px", color: "rgba(255,255,255,0.8)" }}>
-                        {t.villas[selectedVilla].name}
-                      </span>
-                      <span style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.4)" }}>
-                        {t.villas[selectedVilla].desc}
-                      </span>
-                    </div>
-                  )}
-                  {selectedAddons.size > 0 && (
-                    <div className="mt-4 space-y-2">
-                      {ADDONS.filter((a) => selectedAddons.has(a.id)).map((addon) => (
-                        <div key={addon.id} className="flex justify-between items-center">
-                          <span style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.6)" }}>
-                            + {isGr ? addon.label.gr : addon.label.en}
-                          </span>
-                          <span style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.35)" }}>
-                            {addon.price}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+            <section>
+              <h2 className="mb-8" style={SECTION_TITLE}>{isGr ? "Στοιχεία Επικοινωνίας" : "Your Details"}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <Field label={isGr ? "Πλήρες Όνομα" : "Full Name"}><input type="text" name="name" autoComplete="name" value={form.name} required {...field} /></Field>
+                <Field label={isGr ? "Τηλέφωνο" : "Phone"}><input type="tel" name="phone" autoComplete="tel" value={form.phone} {...field} /></Field>
+                <div className="md:col-span-2"><Field label="Email"><input type="email" name="email" autoComplete="email" value={form.email} required {...field} /></Field></div>
+                <div className="md:col-span-2"><Field label={isGr ? "Μήνυμα ή Ειδικές Απαιτήσεις" : "Message or Special Requests"}><textarea name="message" rows={4} value={form.message} {...field} /></Field></div>
+              </div>
+            </section>
+
+            <section className="pt-10 border-t border-[#313131]/12">
+              {selectedVilla && <p className="mb-3" style={CARD_TITLE}>{villaTypes[selectedVilla].title}</p>}
+              {selectedAddons.size > 0 && (
+                <ul className="mb-6">
+                  {ADDONS.filter((a) => selectedAddons.has(a.id)).map((addon) => (
+                    <li key={addon.id} style={BODY}>{isGr ? addon.label.gr : addon.label.en} {addon.price}</li>
+                  ))}
+                </ul>
               )}
-
-              {/* Note */}
-              <p
-                className="text-center mb-8"
-                style={{ fontFamily: "'Nanum Myeongjo', serif", fontSize: "14px", color: "rgba(255,255,255,0.5)", lineHeight: 1.9 }}
-              >
+              <p className="mb-8" style={{ ...BODY, maxWidth: "560px" }}>
                 {isGr
                   ? "Αυτό είναι αίτημα κράτησης. Θα επιβεβαιώσουμε τη διαθεσιμότητα και θα σας αποστείλουμε προσφορά εντός 24 ωρών."
                   : "This is a reservation request. We will confirm availability and send you a tailored quote within 24 hours."}
               </p>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="w-full uppercase tracking-[0.4em] bg-white text-[#3a3028] py-5 hover:bg-[#F5F0EB] transition-colors duration-300"
-                style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "10px", fontWeight: 500 }}
-              >
-                {isGr ? "Αποστολή Αιτήματος" : "Send Reservation Request"}
-              </button>
-
-              <p
-                className="text-center mt-6"
-                style={{ fontFamily: "'Afjat Trends', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.3)", lineHeight: 1.7 }}
-              >
-                {isGr ? "Ή καλέστε μας: " : "Or call us: "}
-                <a
-                  href="tel:+302593000000"
-                  className="text-white/50 hover:text-white/80 transition-colors"
-                >
-                  +30 2593 000000
-                </a>
-              </p>
-            </div>
-          </section>
+              <div className="flex flex-wrap items-center gap-8">
+                <button type="submit" className="am-button">{isGr ? "Αποστολή Αιτήματος" : "Send Request"}</button>
+                <a href="tel:+302593000000" className="am-link">+30 2593 000000</a>
+              </div>
+            </section>
+          </div>
         </form>
       )}
     </div>
