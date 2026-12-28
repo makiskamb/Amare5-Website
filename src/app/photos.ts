@@ -1,4 +1,48 @@
 /* Amare5 photography, resized for the web from the client's booking photos */
+import threeLounge from "../assets/photos/three-lounge.webp";
+import threeSofa from "../assets/photos/three-sofa.webp";
+import threeOpenPlan from "../assets/photos/three-open-plan.webp";
+import threeTableView from "../assets/photos/three-table-view.webp";
+import threeTableSide from "../assets/photos/three-table-side.webp";
+import threeWorktop from "../assets/photos/three-worktop.webp";
+import threeOneBath from "../assets/photos/three-one-bath.webp";
+import threeOneDesk from "../assets/photos/three-one-desk.webp";
+import threeOneFront from "../assets/photos/three-one-front.webp";
+import threeOneChair from "../assets/photos/three-one-chair.webp";
+import threeTwoDesk from "../assets/photos/three-two-desk.webp";
+import threeTwoRoom from "../assets/photos/three-two-room.webp";
+import threeTwoDetail from "../assets/photos/three-two-detail.webp";
+import threeTwoFront from "../assets/photos/three-two-front.webp";
+import threeTwoSide from "../assets/photos/three-two-side.webp";
+import threeTwoUnderwater from "../assets/photos/three-two-underwater.webp";
+import threeTwoPatio from "../assets/photos/three-two-patio.webp";
+import threeTwoShower from "../assets/photos/three-two-shower.webp";
+import threeThreeView from "../assets/photos/three-three-view.webp";
+import threeThreeBath from "../assets/photos/three-three-bath.webp";
+import threeThreeSide from "../assets/photos/three-three-side.webp";
+import threeThreeVanity from "../assets/photos/three-three-vanity.webp";
+import threeThreeBasins from "../assets/photos/three-three-basins.webp";
+import threeThreeShower from "../assets/photos/three-three-shower.webp";
+import threeThreeTerrace from "../assets/photos/three-three-terrace.webp";
+import threeGuestBath from "../assets/photos/three-guest-bath.webp";
+import threeGuestBasin from "../assets/photos/three-guest-basin.webp";
+import threeGuestShower from "../assets/photos/three-guest-shower.webp";
+import threeNight from "../assets/photos/three-night.webp";
+import threePool from "../assets/photos/three-pool.webp";
+import twoIsland from "../assets/photos/two-island.webp";
+import twoCoffee from "../assets/photos/two-coffee.webp";
+import twoOneBath from "../assets/photos/two-one-bath.webp";
+import twoOneDaybed from "../assets/photos/two-one-daybed.webp";
+import twoOneSide from "../assets/photos/two-one-side.webp";
+import twoOneShower from "../assets/photos/two-one-shower.webp";
+import twoOneRain from "../assets/photos/two-one-rain.webp";
+import twoTwoRobes from "../assets/photos/two-two-robes.webp";
+import twoTwoSide from "../assets/photos/two-two-side.webp";
+import twoTwoShower from "../assets/photos/two-two-shower.webp";
+import twoWc from "../assets/photos/two-wc.webp";
+import twoPools from "../assets/photos/two-pools.webp";
+import twoSeating from "../assets/photos/two-seating.webp";
+import twoPath from "../assets/photos/two-path.webp";
 import bay from "../assets/photos/bay.webp";
 import wineTable from "../assets/photos/wine-table.webp";
 import chefTable from "../assets/photos/chef-table.webp";
@@ -56,6 +100,50 @@ import villasNight from "../assets/photos/villas-night.webp";
 import windowDusk from "../assets/photos/window-dusk.webp";
 
 export {
+  threeLounge,
+  threeSofa,
+  threeOpenPlan,
+  threeTableView,
+  threeTableSide,
+  threeWorktop,
+  threeOneBath,
+  threeOneDesk,
+  threeOneFront,
+  threeOneChair,
+  threeTwoDesk,
+  threeTwoRoom,
+  threeTwoDetail,
+  threeTwoFront,
+  threeTwoSide,
+  threeTwoUnderwater,
+  threeTwoPatio,
+  threeTwoShower,
+  threeThreeView,
+  threeThreeBath,
+  threeThreeSide,
+  threeThreeVanity,
+  threeThreeBasins,
+  threeThreeShower,
+  threeThreeTerrace,
+  threeGuestBath,
+  threeGuestBasin,
+  threeGuestShower,
+  threeNight,
+  threePool,
+  twoIsland,
+  twoCoffee,
+  twoOneBath,
+  twoOneDaybed,
+  twoOneSide,
+  twoOneShower,
+  twoOneRain,
+  twoTwoRobes,
+  twoTwoSide,
+  twoTwoShower,
+  twoWc,
+  twoPools,
+  twoSeating,
+  twoPath,
   wineTable,
   chefTable,
   bay,

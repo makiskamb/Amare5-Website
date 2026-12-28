@@ -128,6 +128,13 @@ export const translations = {
         exploreVilla: "Explore Villa",
         accommodationLabel: "Accommodation",
         viewAllAccommodation: "View all accommodation",
+        roomsTitle: "Inside the Villa",
+        photosLabel: "photos",
+        rooms: {
+          living: "Living Room", livingKitchen: "Living Room & Kitchen", kitchen: "Kitchen & Dining",
+          bedroomOne: "Bedroom One", bedroomTwo: "Bedroom Two", bedroomThree: "Bedroom Three",
+          guestBathroom: "Guest Bathroom", wc: "Guest WC", jacuzzi: "Jacuzzi", outdoors: "Pool & Outdoors",
+        },
         facilitiesTitle: "Villa Facilities",
         specs: {
           bedrooms: "bedrooms", bathrooms: "bathrooms", guests: "guests", adults: "adults",
@@ -469,6 +476,13 @@ export const translations = {
         exploreVilla: "Εξερευνήστε τη Βίλα",
         accommodationLabel: "Καταλύματα",
         viewAllAccommodation: "Δείτε όλα τα καταλύματα",
+        roomsTitle: "Μέσα στη Βίλα",
+        photosLabel: "φωτογραφίες",
+        rooms: {
+          living: "Καθιστικό", livingKitchen: "Καθιστικό & Κουζίνα", kitchen: "Κουζίνα & Τραπεζαρία",
+          bedroomOne: "Πρώτο Υπνοδωμάτιο", bedroomTwo: "Δεύτερο Υπνοδωμάτιο", bedroomThree: "Τρίτο Υπνοδωμάτιο",
+          guestBathroom: "Μπάνιο Επισκεπτών", wc: "WC Επισκεπτών", jacuzzi: "Jacuzzi", outdoors: "Πισίνα & Εξωτερικοί Χώροι",
+        },
         facilitiesTitle: "Παροχές Βίλας",
         specs: {
           bedrooms: "υπνοδωμάτια", bathrooms: "μπάνια", guests: "άτομα", adults: "ενήλικες",

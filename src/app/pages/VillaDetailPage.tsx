@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from "react-router";
 import { useLanguage } from "../context/LanguageContext";
 import { PageHero } from "../components/PageHero";
-import { VillaPhotos } from "../components/VillaPhotos";
+import { SwipeRow } from "../components/SwipeRow";
 import { VillaSpecGrid } from "../components/VillaSpecs";
 import { BODY, CARD_TITLE, Card, GUTTER, PAPER, SECTION_GAP, SECTION_TITLE } from "../components/editorial";
 import { VILLAS, VILLA_KEYS, villaPath } from "../villas";
@@ -15,7 +15,7 @@ export function VillaDetailPage() {
   if (!key) return <Navigate to="/villas" replace />;
 
   const villa = pv.villaTypes[key];
-  const [hero, ...photos] = VILLAS[key].images;
+  const { images: [hero], rooms } = VILLAS[key];
   const other = key === "threeBed" ? "twoBed" : "threeBed";
 
   return (
@@ -31,8 +31,28 @@ export function VillaDetailPage() {
       </div>
 
       <div style={{ height: SECTION_GAP }} />
-      <div className="am-reveal" style={{ paddingInline: GUTTER }}>
-        <VillaPhotos images={photos} title={villa.title} height="clamp(280px, 52vw, 820px)" />
+      <h2 className="am-reveal mb-14" style={{ ...SECTION_TITLE, paddingInline: GUTTER }}>{pv.roomsTitle}</h2>
+      <div className="space-y-20">
+        {rooms.map((room) => (
+          <section key={room.key} className="am-reveal">
+            <div className="flex items-baseline justify-between gap-6 mb-6" style={{ paddingInline: GUTTER }}>
+              <h3 style={CARD_TITLE}>{pv.rooms[room.key]}</h3>
+              {room.photos.length > 1 && <span style={{ ...BODY, fontSize: "12px" }}>{room.photos.length} {pv.photosLabel}</span>}
+            </div>
+            <SwipeRow gap="clamp(12px, 1.6vw, 24px)" bleed>
+              {room.photos.map(([src, ratio], i) => (
+                <img
+                  key={src}
+                  loading="lazy"
+                  src={src}
+                  alt={`${villa.title}, ${pv.rooms[room.key]} ${i + 1}`}
+                  className="shrink-0 h-[56vw] md:h-[clamp(320px,36vw,600px)] w-auto max-w-none object-cover"
+                  style={{ aspectRatio: ratio }}
+                />
+              ))}
+            </SwipeRow>
+          </section>
+        ))}
       </div>
 
       <div style={{ height: SECTION_GAP }} />

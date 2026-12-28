@@ -18,6 +18,7 @@ interface SwipeRowProps {
  */
 export function SwipeRow({ children, gap, bleed }: SwipeRowProps) {
   const rowRef = useRef<HTMLDivElement | null>(null);
+  const controlsRef = useRef<HTMLDivElement | null>(null);
   const markerRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0, lastX: 0, lastTime: 0, velocity: 0, frame: 0 });
   const count = Children.count(children);
@@ -29,6 +30,7 @@ export function SwipeRow({ children, gap, bleed }: SwipeRowProps) {
 
     const updateMarker = () => {
       const visible = row.clientWidth / row.scrollWidth;
+      if (controlsRef.current) controlsRef.current.hidden = visible > 0.995;
       marker.style.width = `${visible * 100}%`;
       marker.style.left = `${(row.scrollLeft / row.scrollWidth) * 100}%`;
     };
@@ -135,7 +137,7 @@ export function SwipeRow({ children, gap, bleed }: SwipeRowProps) {
       >
         {children}
       </div>
-      <div className="flex items-center gap-8 mt-8" style={bleed ? { paddingInline: GUTTER } : undefined}>
+      <div ref={controlsRef} className="flex items-center gap-8 mt-8 [&[hidden]]:hidden" style={bleed ? { paddingInline: GUTTER } : undefined}>
         <div className="relative flex-1 h-px bg-[#313131]/12" aria-hidden="true">
           <div ref={markerRef} className="absolute top-0 h-px bg-[#313131]" />
         </div>
